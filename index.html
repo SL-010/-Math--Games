@@ -3,52 +3,210 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Math Games</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%B9%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="Math Arcade — a collection of browser-playable games with a mathematical twist.">
+<title>Math Arcade — Play, Learn, Level Up</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='12' fill='%23111827'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-size='68'%3E%F0%9F%95%B9%3C/text%3E%3C/svg%3E">
 <style>
-:root{--wall:#12303f;--board:#8c5b34;--board-dark:#5a3820;--plastic:#d7dcdf;--ink:#16222b;--text:#eaf1f4;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--wall);color:var(--text);font-family:"Gill Sans","Trebuchet MS",Verdana,sans-serif;line-height:1.5}
-header{max-width:1040px;margin:0 auto;padding:56px 24px 28px}
-h1{margin:0;font-size:clamp(36px,7vw,72px);line-height:1;font-weight:800;letter-spacing:-.02em}
-header p{margin:14px 0 0;max-width:46ch;font-size:clamp(16px,2vw,19px);color:#b9cdd6}
-main{max-width:1040px;margin:0 auto;padding:28px 12px 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));row-gap:40px}
-.slot{position:relative;padding:12px 12px 22px}
-.slot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--board);box-shadow:0 5px 0 var(--board-dark)}
-.cart{position:relative;display:block;background:var(--plastic);color:var(--ink);border-radius:10px 10px 4px 4px;padding:14px 14px 16px;text-decoration:none;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
-.cart::before{content:"";position:absolute;top:-8px;left:18px;right:18px;height:8px;background:var(--plastic);border-radius:6px 6px 0 0}
-.label{display:flex;align-items:flex-end;min-height:88px;padding:12px;border-radius:4px;background:var(--c);color:#fff;font-size:23px;line-height:1.1;font-weight:800}
-.blurb{margin:12px 0 12px;font-size:14px;line-height:1.45}
-.go{display:inline-block;padding:6px 14px;border-radius:4px;background:var(--ink);color:#fff;font-weight:700;font-size:14px}
-a.cart:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.cart.off{opacity:.62;filter:saturate(.45)}
-.cart.off .go{background:transparent;color:#4a5a66;padding-left:0}
-@media (prefers-reduced-motion:no-preference){a.cart{transition:transform .12s}a.cart:hover{transform:translateY(-5px)}}
-footer{max-width:1040px;margin:0 auto;padding:0 24px 48px;color:#7f9aa6;font-size:13px}
+:root {
+  color-scheme: dark;
+  --bg: #101827;
+  --panel: #192438;
+  --panel-2: #202f47;
+  --line: #34445f;
+  --cream: #fff1c7;
+  --muted: #b5c2d6;
+  --mint: #8ce0bd;
+  --yellow: #ffd166;
+  --shadow: #080d17;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(111, 139, 178, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(111, 139, 178, .055) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% -15%, #30466a 0, transparent 58%);
+  background-size: 24px 24px, 24px 24px, auto;
+  font-family: "Courier New", Courier, monospace;
+  line-height: 1.55;
+}
+a { color: inherit; }
+.topbar {
+  border-bottom: 3px solid #080d17;
+  background: rgba(15, 23, 39, .92);
+  box-shadow: 0 4px 0 rgba(0,0,0,.18);
+}
+.topbar-inner {
+  width: min(1120px, calc(100% - 36px));
+  min-height: 66px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 900; letter-spacing: .06em; }
+.brand-mark {
+  display: grid; place-items: center; width: 38px; height: 38px;
+  background: var(--yellow); color: #172033; border: 3px solid #fff1c7;
+  box-shadow: 4px 4px 0 #080d17; font-size: 20px;
+}
+.brand-name { font-size: 17px; }
+.nav-note { color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.hero { width: min(1120px, calc(100% - 36px)); margin: auto; padding: 68px 0 42px; text-align: center; }
+.eyebrow { display: inline-block; padding: 5px 11px; border: 2px solid #617493; background: #1c2a40; color: var(--mint); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; box-shadow: 3px 3px 0 #080d17; }
+h1 { margin: 22px 0 12px; font-size: clamp(38px, 8vw, 76px); line-height: 1.02; letter-spacing: -.075em; text-shadow: 5px 5px 0 #080d17; }
+h1 .accent { color: var(--yellow); }
+.hero p { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: clamp(14px, 2vw, 17px); }
+.hero-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
+.stat { padding: 7px 12px; border: 2px solid var(--line); background: #172338; color: #dce7f6; font-size: 11px; font-weight: 700; }
+.stat strong { color: var(--yellow); }
+main { width: min(1120px, calc(100% - 36px)); margin: auto; padding: 8px 0 76px; }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 19px; }
+.section-head h2 { margin: 0; font-size: 19px; letter-spacing: .04em; }
+.section-head p { margin: 0; color: var(--muted); font-size: 11px; }
+.game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); gap: 22px; }
+.game-card {
+  --game-color: #c4362f;
+  position: relative; display: flex; flex-direction: column; min-height: 300px;
+  padding: 17px; overflow: hidden; text-decoration: none; color: var(--cream);
+  background: var(--panel); border: 3px solid #53627a;
+  box-shadow: 0 7px 0 #080d17, 0 10px 18px rgba(0,0,0,.2);
+  transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+a.game-card:hover { transform: translateY(-5px); border-color: var(--yellow); box-shadow: 0 12px 0 #080d17, 0 15px 22px rgba(0,0,0,.24); }
+a.game-card:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.game-card.unavailable { opacity: .72; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.game-type { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.status { padding: 4px 7px; border: 2px solid #507b69; color: #a9f0ce; background: #193b36; font-size: 9px; font-weight: 900; text-transform: uppercase; white-space: nowrap; }
+.unavailable .status { border-color: #7c6c50; color: #ffe0a0; background: #413522; }
+.game-art {
+  display: grid; place-items: center; min-height: 116px; margin: 16px 0 14px;
+  border: 2px solid rgba(255,255,255,.14);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--game-color) 34%, #172338), #172338 72%);
+  box-shadow: inset 0 -7px rgba(0,0,0,.16);
+  position: relative;
+}
+.game-art::before, .game-art::after { content: ""; position: absolute; width: 10px; height: 10px; background: var(--game-color); opacity: .85; }
+.game-art::before { left: 12px; top: 12px; }
+.game-art::after { right: 12px; bottom: 12px; }
+.game-icon { font-size: 54px; line-height: 1; filter: drop-shadow(4px 4px 0 rgba(0,0,0,.35)); }
+.game-card h3 { margin: 0 0 7px; font-size: 20px; line-height: 1.2; }
+.game-card .description { margin: 0 0 18px; color: var(--muted); font-size: 12px; }
+.card-action { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); color: var(--yellow); font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.unavailable .card-action { color: #c1c9d5; }
+.arrow { font-size: 18px; }
+.empty-message { display: none; padding: 24px; border: 2px dashed var(--line); color: var(--muted); text-align: center; }
+.footer { border-top: 2px solid #26354d; background: rgba(10,16,27,.72); }
+.footer-inner { width: min(1120px, calc(100% - 36px)); margin: auto; padding: 24px 0 34px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: #8798b2; font-size: 10px; }
+.footer strong { color: var(--mint); }
+@media (max-width: 560px) { .hero { padding-top: 48px; } .nav-note { display: none; } .section-head { align-items: start; flex-direction: column; } .game-card { min-height: 280px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<header>
-  <h1>Math Games</h1>
-  <p>Simple math games, some more math than others. Pick a cartridge to play in your browser.</p>
+<nav class="topbar" aria-label="Main navigation">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Math Arcade home"><span class="brand-mark">✦</span><span class="brand-name">MATH ARCADE</span></a>
+    <span class="nav-note">Insert coin · Choose a game · Have fun</span>
+  </div>
+</nav>
+<header class="hero">
+  <span class="eyebrow">★ The learning game zone ★</span>
+  <h1>MATH <span class="accent">ARCADE</span></h1>
+  <p>Pick your next adventure. Build, battle, aim, and solve your way through a growing collection of games with a mathematical twist.</p>
+  <div class="hero-stats" aria-label="Arcade information">
+    <span class="stat"><strong id="live-count">0</strong> PLAYABLE GAMES</span>
+    <span class="stat">100% <strong>BROWSER</strong> PLAY</span>
+    <span class="stat">A GROWING <strong>COLLECTION</strong></span>
+  </div>
 </header>
-<main id="shelf"></main>
-<footer>Add a game by editing games.js.</footer>
+<main>
+  <div class="section-head">
+    <div><h2>▶ SELECT YOUR GAME</h2><p>Choose a game card to jump in.</p></div>
+    <p id="game-count" aria-live="polite">Loading game list...</p>
+  </div>
+  <section class="game-grid" id="game-grid" aria-label="Available games"></section>
+  <p class="empty-message" id="empty-message">No games found. Check back soon!</p>
+</main>
+<footer class="footer">
+  <div class="footer-inner"><span><strong>MATH ARCADE</strong> · PLAY SMART. LEVEL UP.</span><span>More games are on the way.</span></div>
+</footer>
 <script src="games.js"></script>
 <script>
-const shelf=document.getElementById('shelf');
-for(const g of GAMES){
-  const slot=document.createElement('div');slot.className='slot';
-  const live=g.ready&&g.url;
-  const cart=document.createElement(live?'a':'div');
-  cart.className='cart'+(live?'':' off');
-  cart.style.setProperty('--c',g.color);
-  if(live)cart.href=g.url;else cart.setAttribute('aria-disabled','true');
-  const label=document.createElement('div');label.className='label';label.textContent=g.title;
-  const blurb=document.createElement('p');blurb.className='blurb';blurb.textContent=g.blurb;
-  const go=document.createElement('span');go.className='go';go.textContent=live?'Play':'Coming soon';
-  cart.append(label,blurb,go);slot.append(cart);shelf.append(slot);
-}
+(() => {
+  const grid = document.getElementById('game-grid');
+  const liveCount = document.getElementById('live-count');
+  const gameCount = document.getElementById('game-count');
+  const emptyMessage = document.getElementById('empty-message');
+  const icons = {
+    'samurai archer': '🏹',
+    'slope siege': '🎯',
+    'mathtrekrpg': '🧙',
+    'math tycoon': '🏰'
+  };
+  if (typeof GAMES === 'undefined' || !Array.isArray(GAMES)) {
+    gameCount.textContent = 'Game list could not be loaded.';
+    emptyMessage.style.display = 'block';
+    emptyMessage.textContent = 'We could not load games.js. Please check that it is in the same folder as index.html.';
+    return;
+  }
+  const playable = GAMES.filter(game => game.ready && game.url);
+  liveCount.textContent = playable.length;
+  gameCount.textContent = `${playable.length} playable · ${GAMES.length} listed`;
+  emptyMessage.style.display = GAMES.length ? 'none' : 'block';
+
+  for (const game of GAMES) {
+    const isReady = Boolean(game.ready && game.url);
+    const card = document.createElement(isReady ? 'a' : 'article');
+    card.className = `game-card${isReady ? '' : ' unavailable'}`;
+    card.style.setProperty('--game-color', game.color || '#5b7caa');
+    if (isReady) {
+      card.href = game.url;
+      card.setAttribute('aria-label', `Play ${game.title}`);
+    }
+
+    const top = document.createElement('div');
+    top.className = 'card-top';
+    const type = document.createElement('span');
+    type.className = 'game-type';
+    type.textContent = 'ARCADE GAME';
+    const status = document.createElement('span');
+    status.className = 'status';
+    status.textContent = isReady ? '● Ready to play' : 'In development';
+    top.append(type, status);
+
+    const art = document.createElement('div');
+    art.className = 'game-art';
+    art.setAttribute('aria-hidden', 'true');
+    const icon = document.createElement('span');
+    icon.className = 'game-icon';
+    icon.textContent = icons[String(game.title).toLowerCase()] || '🎮';
+    art.append(icon);
+
+    const title = document.createElement('h3');
+    title.textContent = game.title;
+    const description = document.createElement('p');
+    description.className = 'description';
+    description.textContent = game.blurb || 'An arcade adventure awaits.';
+    const action = document.createElement('div');
+    action.className = 'card-action';
+    const actionText = document.createElement('span');
+    actionText.textContent = isReady ? 'Start playing' : 'Coming soon';
+    const arrow = document.createElement('span');
+    arrow.className = 'arrow';
+    arrow.textContent = isReady ? '➜' : '···';
+    action.append(actionText, arrow);
+    card.append(top, art, title, description, action);
+    grid.append(card);
+  }
+})();
 </script>
 </body>
 </html>
