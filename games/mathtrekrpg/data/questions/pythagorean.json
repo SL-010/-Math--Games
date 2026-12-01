@@ -1,0 +1,730 @@
+{
+ "topic": "pythagorean",
+ "title": "Pythagorean Theorem",
+ "emoji": "📐",
+ "symbols": [
+  "√"
+ ],
+ "questions": [
+  {
+   "id": "pyth-01",
+   "topic": "c squared",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 3 and 5.\nFind c² (hypotenuse squared).",
+   "answer": "34",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-02",
+   "topic": "c squared",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 2 and 6.\nFind c² (hypotenuse squared).",
+   "answer": "40",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-03",
+   "topic": "c squared",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 4 and 7.\nFind c² (hypotenuse squared).",
+   "answer": "65",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-04",
+   "topic": "c squared",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 5 and 6.\nFind c² (hypotenuse squared).",
+   "answer": "61",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-05",
+   "topic": "c squared",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 1 and 8.\nFind c² (hypotenuse squared).",
+   "answer": "65",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-06",
+   "topic": "c squared",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 6 and 7.\nFind c² (hypotenuse squared).",
+   "answer": "85",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-07",
+   "topic": "hypotenuse (triples)",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 3 and 4.\nFind the hypotenuse.",
+   "answer": "5",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-08",
+   "topic": "hypotenuse (triples)",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 5 and 12.\nFind the hypotenuse.",
+   "answer": "13",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-09",
+   "topic": "hypotenuse (triples)",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 8 and 15.\nFind the hypotenuse.",
+   "answer": "17",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-10",
+   "topic": "hypotenuse (triples)",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 7 and 24.\nFind the hypotenuse.",
+   "answer": "25",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-11",
+   "topic": "hypotenuse (triples)",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 6 and 8.\nFind the hypotenuse.",
+   "answer": "10",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-12",
+   "topic": "hypotenuse (triples)",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 12 and 9.\nFind the hypotenuse.",
+   "answer": "15",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-13",
+   "topic": "hypotenuse (triples)",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 20 and 21.\nFind the hypotenuse.",
+   "answer": "29",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-14",
+   "topic": "hypotenuse (triples)",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 16 and 12.\nFind the hypotenuse.",
+   "answer": "20",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-15",
+   "topic": "hypotenuse (triples)",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 15 and 20.\nFind the hypotenuse.",
+   "answer": "25",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-16",
+   "topic": "hypotenuse (triples)",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 10 and 24.\nFind the hypotenuse.",
+   "answer": "26",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-17",
+   "topic": "hypotenuse (triples)",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 9 and 40.\nFind the hypotenuse.",
+   "answer": "41",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-18",
+   "topic": "hypotenuse (triples)",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 35 and 12.\nFind the hypotenuse.",
+   "answer": "37",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-19",
+   "topic": "hypotenuse (triples)",
+   "difficulty": 1,
+   "prompt": "Right triangle, legs 30 and 40.\nFind the hypotenuse.",
+   "answer": "50",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-20",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 2,
+   "prompt": "Right triangle, legs 1 and 1.\nFind the hypotenuse.",
+   "answer": "√2",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-21",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 2,
+   "prompt": "Right triangle, legs 1 and 2.\nFind the hypotenuse.",
+   "answer": "√5",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-22",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 2,
+   "prompt": "Right triangle, legs 2 and 3.\nFind the hypotenuse.",
+   "answer": "√13",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-23",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 2,
+   "prompt": "Right triangle, legs 3 and 5.\nFind the hypotenuse.",
+   "answer": "√34",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-24",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 3,
+   "prompt": "Right triangle, legs 2 and 2.\nFind the hypotenuse.",
+   "answer": "2√2",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-25",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 3,
+   "prompt": "Right triangle, legs 3 and 3.\nFind the hypotenuse.",
+   "answer": "3√2",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-26",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 2,
+   "prompt": "Right triangle, legs 4 and 5.\nFind the hypotenuse.",
+   "answer": "√41",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-27",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 2,
+   "prompt": "Right triangle, legs 1 and 3.\nFind the hypotenuse.",
+   "answer": "√10",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-28",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 3,
+   "prompt": "Right triangle, legs 2 and 4.\nFind the hypotenuse.",
+   "answer": "2√5",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-29",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 3,
+   "prompt": "Right triangle, legs 4 and 6.\nFind the hypotenuse.",
+   "answer": "2√13",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-30",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 3,
+   "prompt": "Right triangle, legs 5 and 5.\nFind the hypotenuse.",
+   "answer": "5√2",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-31",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 3,
+   "prompt": "Right triangle, legs 3 and 6.\nFind the hypotenuse.",
+   "answer": "3√5",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-32",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 2,
+   "prompt": "Right triangle, legs 2 and 5.\nFind the hypotenuse.",
+   "answer": "√29",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-33",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 3,
+   "prompt": "Right triangle, legs 6 and 6.\nFind the hypotenuse.",
+   "answer": "6√2",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-34",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 2,
+   "prompt": "Right triangle, legs 1 and 4.\nFind the hypotenuse.",
+   "answer": "√17",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-35",
+   "topic": "hypotenuse (radical)",
+   "difficulty": 3,
+   "prompt": "Right triangle, legs 5 and 10.\nFind the hypotenuse.",
+   "answer": "5√5",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-36",
+   "topic": "missing leg",
+   "difficulty": 1,
+   "prompt": "Hypotenuse 13, one leg 5.\nFind the other leg.",
+   "answer": "12",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-37",
+   "topic": "missing leg",
+   "difficulty": 1,
+   "prompt": "Hypotenuse 10, one leg 6.\nFind the other leg.",
+   "answer": "8",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-38",
+   "topic": "missing leg",
+   "difficulty": 1,
+   "prompt": "Hypotenuse 17, one leg 8.\nFind the other leg.",
+   "answer": "15",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-39",
+   "topic": "missing leg",
+   "difficulty": 1,
+   "prompt": "Hypotenuse 25, one leg 7.\nFind the other leg.",
+   "answer": "24",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-40",
+   "topic": "missing leg",
+   "difficulty": 1,
+   "prompt": "Hypotenuse 15, one leg 9.\nFind the other leg.",
+   "answer": "12",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-41",
+   "topic": "missing leg",
+   "difficulty": 1,
+   "prompt": "Hypotenuse 26, one leg 10.\nFind the other leg.",
+   "answer": "24",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-42",
+   "topic": "missing leg",
+   "difficulty": 1,
+   "prompt": "Hypotenuse 41, one leg 9.\nFind the other leg.",
+   "answer": "40",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-43",
+   "topic": "missing leg",
+   "difficulty": 1,
+   "prompt": "Hypotenuse 20, one leg 12.\nFind the other leg.",
+   "answer": "16",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-44",
+   "topic": "missing leg",
+   "difficulty": 1,
+   "prompt": "Hypotenuse 29, one leg 20.\nFind the other leg.",
+   "answer": "21",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-45",
+   "topic": "missing leg",
+   "difficulty": 1,
+   "prompt": "Hypotenuse 50, one leg 30.\nFind the other leg.",
+   "answer": "40",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-46",
+   "topic": "missing leg (radical)",
+   "difficulty": 3,
+   "prompt": "Hypotenuse 7, one leg 4.\nFind the other leg.",
+   "answer": "√33",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-47",
+   "topic": "missing leg (radical)",
+   "difficulty": 3,
+   "prompt": "Hypotenuse 9, one leg 6.\nFind the other leg.",
+   "answer": "3√5",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-48",
+   "topic": "missing leg (radical)",
+   "difficulty": 3,
+   "prompt": "Hypotenuse 8, one leg 4.\nFind the other leg.",
+   "answer": "4√3",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-49",
+   "topic": "missing leg (radical)",
+   "difficulty": 3,
+   "prompt": "Hypotenuse 6, one leg 3.\nFind the other leg.",
+   "answer": "3√3",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-50",
+   "topic": "missing leg (radical)",
+   "difficulty": 3,
+   "prompt": "Hypotenuse 5, one leg 2.\nFind the other leg.",
+   "answer": "√21",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-51",
+   "topic": "missing leg (radical)",
+   "difficulty": 3,
+   "prompt": "Hypotenuse 10, one leg 5.\nFind the other leg.",
+   "answer": "5√3",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-52",
+   "topic": "missing leg (radical)",
+   "difficulty": 3,
+   "prompt": "Hypotenuse 9, one leg 3.\nFind the other leg.",
+   "answer": "6√2",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-53",
+   "topic": "missing leg (radical)",
+   "difficulty": 3,
+   "prompt": "Hypotenuse 7, one leg 2.\nFind the other leg.",
+   "answer": "3√5",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-54",
+   "topic": "missing leg (radical)",
+   "difficulty": 3,
+   "prompt": "Hypotenuse 11, one leg 5.\nFind the other leg.",
+   "answer": "4√6",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-55",
+   "topic": "missing leg (radical)",
+   "difficulty": 3,
+   "prompt": "Hypotenuse 12, one leg 6.\nFind the other leg.",
+   "answer": "6√3",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-56",
+   "topic": "word problem",
+   "difficulty": 1,
+   "prompt": "A 13 ft ladder leans on a wall, base 5 ft out.\nHow high does it reach (ft)?",
+   "answer": "12",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-57",
+   "topic": "word problem",
+   "difficulty": 1,
+   "prompt": "A 10 ft ladder leans on a wall, base 6 ft out.\nHow high does it reach (ft)?",
+   "answer": "8",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-58",
+   "topic": "word problem",
+   "difficulty": 1,
+   "prompt": "A 15 ft ladder leans on a wall, base 9 ft out.\nHow high does it reach (ft)?",
+   "answer": "12",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-59",
+   "topic": "word problem",
+   "difficulty": 3,
+   "prompt": "A 12 ft ladder leans on a wall, base 4 ft out.\nHow high does it reach (ft)?",
+   "answer": "8√2",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-60",
+   "topic": "word problem",
+   "difficulty": 1,
+   "prompt": "A 17 ft wire is fixed 8 ft from a pole's base.\nHow high up the pole is it (ft)?",
+   "answer": "15",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-61",
+   "topic": "word problem",
+   "difficulty": 1,
+   "prompt": "A rectangle is 6 by 8.\nHow long is its diagonal?",
+   "answer": "10",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-62",
+   "topic": "word problem",
+   "difficulty": 1,
+   "prompt": "A rectangle is 5 by 12.\nHow long is its diagonal?",
+   "answer": "13",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-63",
+   "topic": "word problem",
+   "difficulty": 1,
+   "prompt": "A TV is 16 in wide and 12 in tall.\nFind its diagonal (in).",
+   "answer": "20",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-64",
+   "topic": "word problem",
+   "difficulty": 2,
+   "prompt": "A square has side 4.\nHow long is its diagonal?",
+   "answer": "4√2",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-65",
+   "topic": "word problem",
+   "difficulty": 2,
+   "prompt": "A square has side 7.\nHow long is its diagonal?",
+   "answer": "7√2",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-66",
+   "topic": "word problem",
+   "difficulty": 2,
+   "prompt": "A rectangle is 2 by 5.\nHow long is its diagonal?",
+   "answer": "√29",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-67",
+   "topic": "word problem",
+   "difficulty": 1,
+   "prompt": "You walk 9 m east, then 12 m north.\nHow far from the start (straight line)?",
+   "answer": "15",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-68",
+   "topic": "word problem",
+   "difficulty": 2,
+   "prompt": "You walk 3 km east, then 5 km north.\nHow far from the start (straight line)?",
+   "answer": "√34",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-69",
+   "topic": "word problem",
+   "difficulty": 1,
+   "prompt": "A drone flies 24 m east and 7 m north.\nHow far from its start?",
+   "answer": "25",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-70",
+   "topic": "distance formula",
+   "difficulty": 3,
+   "prompt": "Distance between\n(0, 0) and (3, 4)",
+   "answer": "5",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-71",
+   "topic": "distance formula",
+   "difficulty": 3,
+   "prompt": "Distance between\n(1, 2) and (4, 6)",
+   "answer": "5",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-72",
+   "topic": "distance formula",
+   "difficulty": 3,
+   "prompt": "Distance between\n(0, 0) and (2, 3)",
+   "answer": "√13",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-73",
+   "topic": "distance formula",
+   "difficulty": 3,
+   "prompt": "Distance between\n(-1, 1) and (2, 5)",
+   "answer": "5",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-74",
+   "topic": "distance formula",
+   "difficulty": 3,
+   "prompt": "Distance between\n(2, 3) and (6, 5)",
+   "answer": "2√5",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-75",
+   "topic": "distance formula",
+   "difficulty": 3,
+   "prompt": "Distance between\n(0, 0) and (5, 5)",
+   "answer": "5√2",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-76",
+   "topic": "distance formula",
+   "difficulty": 3,
+   "prompt": "Distance between\n(1, 1) and (4, 5)",
+   "answer": "5",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-77",
+   "topic": "distance formula",
+   "difficulty": 3,
+   "prompt": "Distance between\n(-2, -1) and (3, 11)",
+   "answer": "13",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-78",
+   "topic": "distance formula",
+   "difficulty": 3,
+   "prompt": "Distance between\n(3, 2) and (5, 6)",
+   "answer": "2√5",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-79",
+   "topic": "distance formula",
+   "difficulty": 3,
+   "prompt": "Distance between\n(0, 1) and (6, 5)",
+   "answer": "2√13",
+   "suffix": ""
+  },
+  {
+   "id": "pyth-80",
+   "topic": "right triangle test",
+   "difficulty": 2,
+   "prompt": "Is a triangle with sides 5, 12, 13\na right triangle? (yes / no)",
+   "answer": "yes",
+   "suffix": "",
+   "accepted": [
+    "y"
+   ]
+  },
+  {
+   "id": "pyth-81",
+   "topic": "right triangle test",
+   "difficulty": 2,
+   "prompt": "Is a triangle with sides 6, 8, 10\na right triangle? (yes / no)",
+   "answer": "yes",
+   "suffix": "",
+   "accepted": [
+    "y"
+   ]
+  },
+  {
+   "id": "pyth-82",
+   "topic": "right triangle test",
+   "difficulty": 2,
+   "prompt": "Is a triangle with sides 4, 5, 6\na right triangle? (yes / no)",
+   "answer": "no",
+   "suffix": "",
+   "accepted": [
+    "n"
+   ]
+  },
+  {
+   "id": "pyth-83",
+   "topic": "right triangle test",
+   "difficulty": 2,
+   "prompt": "Is a triangle with sides 7, 24, 25\na right triangle? (yes / no)",
+   "answer": "yes",
+   "suffix": "",
+   "accepted": [
+    "y"
+   ]
+  },
+  {
+   "id": "pyth-84",
+   "topic": "right triangle test",
+   "difficulty": 2,
+   "prompt": "Is a triangle with sides 2, 3, 4\na right triangle? (yes / no)",
+   "answer": "no",
+   "suffix": "",
+   "accepted": [
+    "n"
+   ]
+  },
+  {
+   "id": "pyth-85",
+   "topic": "right triangle test",
+   "difficulty": 2,
+   "prompt": "Is a triangle with sides 8, 15, 17\na right triangle? (yes / no)",
+   "answer": "yes",
+   "suffix": "",
+   "accepted": [
+    "y"
+   ]
+  },
+  {
+   "id": "pyth-86",
+   "topic": "right triangle test",
+   "difficulty": 2,
+   "prompt": "Is a triangle with sides 5, 6, 7\na right triangle? (yes / no)",
+   "answer": "no",
+   "suffix": "",
+   "accepted": [
+    "n"
+   ]
+  },
+  {
+   "id": "pyth-87",
+   "topic": "right triangle test",
+   "difficulty": 2,
+   "prompt": "Is a triangle with sides 9, 12, 15\na right triangle? (yes / no)",
+   "answer": "yes",
+   "suffix": "",
+   "accepted": [
+    "y"
+   ]
+  }
+ ]
+}

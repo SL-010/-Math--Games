@@ -1,0 +1,2 @@
+Vegeta sprite sheets were built from the supplied fan sprite sheet 'hyper_dragon_ball_vegeta_sprite_sheet_part_1_by_sonatathearchdemon' (standing pose = Idle with a small bob; fighting poses = four Attack animations that cycle in order; Hurt = flash/recoil; Dead = the sheet's tumbling poses).
+Vegeta / Dragon Ball are the property of their respective owners (Akira Toriyama, Toei, Bandai Namco). This is fan material: fine for personal playtesting, but do not publish or sell the game with it.

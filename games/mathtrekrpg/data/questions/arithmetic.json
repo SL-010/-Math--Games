@@ -1,0 +1,231 @@
+{
+ "topic": "arithmetic",
+ "title": "Arithmetic",
+ "emoji": "🧮",
+ "questions": [
+  {
+   "id": "arith-01",
+   "topic": "addition",
+   "difficulty": 1,
+   "prompt": "53 + 31",
+   "answer": 84
+  },
+  {
+   "id": "arith-02",
+   "topic": "addition",
+   "difficulty": 1,
+   "prompt": "62 + 95",
+   "answer": 157
+  },
+  {
+   "id": "arith-03",
+   "topic": "addition",
+   "difficulty": 1,
+   "prompt": "18 + 21",
+   "answer": 39
+  },
+  {
+   "id": "arith-04",
+   "topic": "addition",
+   "difficulty": 1,
+   "prompt": "80 + 24",
+   "answer": 104
+  },
+  {
+   "id": "arith-05",
+   "topic": "addition",
+   "difficulty": 1,
+   "prompt": "58 + 86",
+   "answer": 144
+  },
+  {
+   "id": "arith-06",
+   "topic": "addition",
+   "difficulty": 1,
+   "prompt": "19 + 76",
+   "answer": 95
+  },
+  {
+   "id": "arith-07",
+   "topic": "addition",
+   "difficulty": 1,
+   "prompt": "39 + 16",
+   "answer": 55
+  },
+  {
+   "id": "arith-08",
+   "topic": "addition",
+   "difficulty": 1,
+   "prompt": "23 + 67",
+   "answer": 90
+  },
+  {
+   "id": "arith-09",
+   "topic": "subtraction",
+   "difficulty": 1,
+   "prompt": "96 - 13",
+   "answer": 83
+  },
+  {
+   "id": "arith-10",
+   "topic": "subtraction",
+   "difficulty": 1,
+   "prompt": "73 - 13",
+   "answer": 60
+  },
+  {
+   "id": "arith-11",
+   "topic": "subtraction",
+   "difficulty": 1,
+   "prompt": "96 - 12",
+   "answer": 84
+  },
+  {
+   "id": "arith-12",
+   "topic": "subtraction",
+   "difficulty": 1,
+   "prompt": "63 - 18",
+   "answer": 45
+  },
+  {
+   "id": "arith-13",
+   "topic": "subtraction",
+   "difficulty": 1,
+   "prompt": "66 - 29",
+   "answer": 37
+  },
+  {
+   "id": "arith-14",
+   "topic": "subtraction",
+   "difficulty": 1,
+   "prompt": "92 - 12",
+   "answer": 80
+  },
+  {
+   "id": "arith-15",
+   "topic": "subtraction",
+   "difficulty": 1,
+   "prompt": "70 - 12",
+   "answer": 58
+  },
+  {
+   "id": "arith-16",
+   "topic": "subtraction",
+   "difficulty": 1,
+   "prompt": "67 - 20",
+   "answer": 47
+  },
+  {
+   "id": "arith-17",
+   "topic": "multiplication",
+   "difficulty": 1,
+   "prompt": "9 × 5",
+   "answer": 45
+  },
+  {
+   "id": "arith-18",
+   "topic": "multiplication",
+   "difficulty": 1,
+   "prompt": "11 × 4",
+   "answer": 44
+  },
+  {
+   "id": "arith-19",
+   "topic": "multiplication",
+   "difficulty": 1,
+   "prompt": "12 × 7",
+   "answer": 84
+  },
+  {
+   "id": "arith-20",
+   "topic": "multiplication",
+   "difficulty": 1,
+   "prompt": "11 × 5",
+   "answer": 55
+  },
+  {
+   "id": "arith-21",
+   "topic": "multiplication",
+   "difficulty": 1,
+   "prompt": "4 × 12",
+   "answer": 48
+  },
+  {
+   "id": "arith-22",
+   "topic": "multiplication",
+   "difficulty": 1,
+   "prompt": "12 × 6",
+   "answer": 72
+  },
+  {
+   "id": "arith-23",
+   "topic": "multiplication",
+   "difficulty": 1,
+   "prompt": "8 × 4",
+   "answer": 32
+  },
+  {
+   "id": "arith-24",
+   "topic": "multiplication",
+   "difficulty": 1,
+   "prompt": "11 × 4",
+   "answer": 44
+  },
+  {
+   "id": "arith-25",
+   "topic": "division",
+   "difficulty": 1,
+   "prompt": "24 ÷ 2",
+   "answer": 12
+  },
+  {
+   "id": "arith-26",
+   "topic": "division",
+   "difficulty": 1,
+   "prompt": "60 ÷ 5",
+   "answer": 12
+  },
+  {
+   "id": "arith-27",
+   "topic": "division",
+   "difficulty": 1,
+   "prompt": "120 ÷ 12",
+   "answer": 10
+  },
+  {
+   "id": "arith-28",
+   "topic": "division",
+   "difficulty": 1,
+   "prompt": "88 ÷ 8",
+   "answer": 11
+  },
+  {
+   "id": "arith-29",
+   "topic": "division",
+   "difficulty": 1,
+   "prompt": "72 ÷ 9",
+   "answer": 8
+  },
+  {
+   "id": "arith-30",
+   "topic": "division",
+   "difficulty": 1,
+   "prompt": "108 ÷ 9",
+   "answer": 12
+  },
+  {
+   "id": "arith-31",
+   "topic": "division",
+   "difficulty": 1,
+   "prompt": "48 ÷ 6",
+   "answer": 8
+  },
+  {
+   "id": "arith-32",
+   "topic": "division",
+   "difficulty": 1,
+   "prompt": "24 ÷ 4",
+   "answer": 6
+  }
+ ]
+}

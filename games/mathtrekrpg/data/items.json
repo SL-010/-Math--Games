@@ -1,0 +1,1010 @@
+{
+ "rarities": [
+  {
+   "name": "Common",
+   "adj": "Worn",
+   "weight": 60,
+   "depthShift": -4,
+   "effects": 1,
+   "value": [
+    10,
+    20
+   ]
+  },
+  {
+   "name": "Uncommon",
+   "adj": "Sturdy",
+   "weight": 28,
+   "depthShift": 1,
+   "effects": 1,
+   "value": [
+    25,
+    45
+   ]
+  },
+  {
+   "name": "Rare",
+   "adj": "Enchanted",
+   "weight": 10,
+   "depthShift": 2,
+   "effects": 2,
+   "value": [
+    60,
+    100
+   ]
+  },
+  {
+   "name": "Legendary",
+   "adj": "Mythic",
+   "weight": 2,
+   "depthShift": 0.7,
+   "effects": 2,
+   "value": [
+    150,
+    250
+   ]
+  }
+ ],
+ "slots": {
+  "weapon": {
+   "base": "spellDamage",
+   "nouns": [
+    "Staff",
+    "Wand",
+    "Scepter"
+   ],
+   "iconTemplate": "assets/items/staves/{style}_{tier}.png",
+   "iconStyles": {
+    "Staff": [
+     1,
+     4,
+     5,
+     6
+    ],
+    "Wand": [
+     3,
+     7
+    ],
+    "Scepter": [
+     2,
+     8
+    ]
+   }
+  },
+  "hat": {
+   "base": "startEnergy",
+   "nouns": [
+    "Hat",
+    "Hood",
+    "Circlet"
+   ]
+  },
+  "robe": {
+   "base": "maxHp",
+   "nouns": [
+    "Robe",
+    "Cloak",
+    "Mantle"
+   ],
+   "iconSets": {
+    "Robe": [
+     [
+      "assets/items/cloaks/9.png",
+      "assets/items/cloaks/14.png"
+     ],
+     [
+      "assets/items/cloaks/1.png",
+      "assets/items/cloaks/13.png",
+      "assets/items/cloaks/12.png"
+     ],
+     [
+      "assets/items/cloaks/21.png",
+      "assets/items/cloaks/15.png",
+      "assets/items/cloaks/8.png"
+     ],
+     [
+      "assets/items/cloaks/18.png"
+     ]
+    ],
+    "Cloak": [
+     [
+      "assets/items/cloaks/5.png",
+      "assets/items/cloaks/16.png"
+     ],
+     [
+      "assets/items/cloaks/2.png",
+      "assets/items/cloaks/3.png",
+      "assets/items/cloaks/4.png"
+     ],
+     [
+      "assets/items/cloaks/17.png",
+      "assets/items/cloaks/11.png"
+     ],
+     [
+      "assets/items/cloaks/19.png",
+      "assets/items/cloaks/20.png"
+     ]
+    ],
+    "Mantle": [
+     [
+      "assets/items/cloaks/6.png",
+      "assets/items/cloaks/7.png"
+     ],
+     [
+      "assets/items/cloaks/22.png"
+     ],
+     [
+      "assets/items/cloaks/25.png",
+      "assets/items/cloaks/23.png"
+     ],
+     [
+      "assets/items/cloaks/10.png",
+      "assets/items/cloaks/24.png"
+     ]
+    ]
+   }
+  },
+  "shoes": {
+   "base": "potionHealing",
+   "nouns": [
+    "Boots",
+    "Sandals",
+    "Slippers"
+   ],
+   "iconSets": {
+    "Boots": [
+     [
+      "assets/items/boots/1.png",
+      "assets/items/boots/11.png",
+      "assets/items/boots/45.png",
+      "assets/items/boots/4.png",
+      "assets/items/boots/17.png",
+      "assets/items/boots/8.png",
+      "assets/items/boots/14.png",
+      "assets/items/boots/36.png",
+      "assets/items/boots/27.png"
+     ],
+     [
+      "assets/items/boots/2.png",
+      "assets/items/boots/5.png",
+      "assets/items/boots/7.png",
+      "assets/items/boots/9.png",
+      "assets/items/boots/18.png",
+      "assets/items/boots/22.png",
+      "assets/items/boots/23.png",
+      "assets/items/boots/26.png",
+      "assets/items/boots/35.png",
+      "assets/items/boots/37.png",
+      "assets/items/boots/38.png",
+      "assets/items/boots/43.png",
+      "assets/items/boots/47.png",
+      "assets/items/boots/20.png",
+      "assets/items/boots/31.png"
+     ],
+     [
+      "assets/items/boots/3.png",
+      "assets/items/boots/15.png",
+      "assets/items/boots/16.png",
+      "assets/items/boots/19.png",
+      "assets/items/boots/25.png",
+      "assets/items/boots/30.png",
+      "assets/items/boots/32.png",
+      "assets/items/boots/34.png",
+      "assets/items/boots/39.png",
+      "assets/items/boots/40.png",
+      "assets/items/boots/44.png",
+      "assets/items/boots/46.png",
+      "assets/items/boots/49.png",
+      "assets/items/boots/50.png"
+     ],
+     [
+      "assets/items/boots/24.png",
+      "assets/items/boots/28.png",
+      "assets/items/boots/29.png",
+      "assets/items/boots/33.png",
+      "assets/items/boots/41.png",
+      "assets/items/boots/42.png",
+      "assets/items/boots/48.png"
+     ]
+    ],
+    "Sandals": [
+     [
+      "assets/items/boots/13.png"
+     ],
+     [
+      "assets/items/boots/13.png"
+     ],
+     [
+      "assets/items/boots/10.png"
+     ],
+     [
+      "assets/items/boots/10.png"
+     ]
+    ],
+    "Slippers": [
+     [
+      "assets/items/boots/12.png"
+     ],
+     [
+      "assets/items/boots/21.png"
+     ],
+     [
+      "assets/items/boots/21.png"
+     ],
+     [
+      "assets/items/boots/6.png"
+     ]
+    ]
+   }
+  }
+ },
+ "bonuses": {
+  "spellDamage": {
+   "label": "Spell Damage +{v}",
+   "values": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "suffix": "of Flames"
+  },
+  "maxHp": {
+   "label": "Max Health +{v}",
+   "values": [
+    5,
+    8,
+    12,
+    20
+   ],
+   "suffix": "of Vitality"
+  },
+  "energyPerCorrect": {
+   "label": "+{v} energy per correct answer",
+   "values": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "suffix": "of the Scholar",
+   "minRarity": 1
+  },
+  "doubleEnergyChance": {
+   "label": "{v}% chance of double energy",
+   "values": [
+    10,
+    15,
+    20,
+    30
+   ],
+   "suffix": "of Fortune"
+  },
+  "spellCostReduction": {
+   "label": "{spell} costs {v} less energy",
+   "values": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "suffix": "of Focus",
+   "minRarity": 2,
+   "perSpell": true
+  },
+  "startEnergy": {
+   "label": "Start combat with +{v} energy",
+   "values": [
+    1,
+    1,
+    2,
+    3
+   ],
+   "suffix": "of Readiness"
+  },
+  "potionHealing": {
+   "label": "Potions heal +{v}",
+   "values": [
+    3,
+    5,
+    8,
+    12
+   ],
+   "suffix": "of Mending"
+  },
+  "chainDamage": {
+   "label": "🔗 Chain: casting a different element than your last spell → +{v} damage",
+   "values": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "suffix": "of Chains",
+   "minRarity": 1
+  },
+  "streakEnergy": {
+   "label": "🔗 Streak: each correct answer in a row after the first → +{v} energy (max 3 stacks)",
+   "values": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "suffix": "of the Prodigy",
+   "minRarity": 1
+  },
+  "overflowEnergy": {
+   "label": "🔗 Reserve: ending your turn holding 4+ energy → +{v} energy",
+   "values": [
+    1,
+    1,
+    2,
+    3
+   ],
+   "suffix": "of Reserves",
+   "minRarity": 1
+  },
+  "weakenBonus": {
+   "label": "Ice Bolt applies {v} more Weaken",
+   "values": [
+    1,
+    1,
+    2,
+    3
+   ],
+   "suffix": "of Frost",
+   "minRarity": 1
+  },
+  "potionEnergyDiscount": {
+   "label": "Potions cost {v} less energy",
+   "values": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "suffix": "of the Apothecary",
+   "minRarity": 2
+  }
+ },
+ "flavor": [
+  "humming with arcane power.",
+  "woven with scholarly spells.",
+  "still warm from a wizard's study.",
+  "etched with glowing numerals."
+ ],
+ "affinityChance": [
+  0.5,
+  0.75,
+  1,
+  1
+ ],
+ "rarityTiers": [
+  [
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ]
+ ],
+ "traits": [
+  {
+   "id": "void",
+   "slots": [
+    "weapon"
+   ],
+   "minRarity": 1,
+   "name": "of the Void",
+   "text": "Every spell you cast becomes Arcane.",
+   "rules": [
+    {
+     "mod": "element",
+     "to": "arcane"
+    }
+   ]
+  },
+  {
+   "id": "cinder",
+   "slots": [
+    "weapon"
+   ],
+   "minRarity": 1,
+   "name": "of Cinders",
+   "text": "Every spell you cast becomes Fire.",
+   "rules": [
+    {
+     "mod": "element",
+     "to": "fire"
+    }
+   ]
+  },
+  {
+   "id": "glacier",
+   "slots": [
+    "weapon"
+   ],
+   "minRarity": 1,
+   "name": "of the Glacier",
+   "text": "Every spell you cast becomes Ice.",
+   "rules": [
+    {
+     "mod": "element",
+     "to": "ice"
+    }
+   ]
+  },
+  {
+   "id": "overload",
+   "slots": [
+    "weapon"
+   ],
+   "minRarity": 2,
+   "name": "of Overload",
+   "text": "Charge is twice as strong (+2 damage per stack).",
+   "rules": [
+    {
+     "mod": "damage",
+     "amount": {
+      "from": "player.charge"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rot",
+   "slots": [
+    "weapon"
+   ],
+   "minRarity": 2,
+   "name": "of Rot",
+   "text": "Spells deal +1 damage per Poison on the enemy.",
+   "rules": [
+    {
+     "mod": "damage",
+     "amount": {
+      "from": "enemy.poison"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kindling",
+   "slots": [
+    "weapon"
+   ],
+   "minRarity": 1,
+   "name": "of Kindling",
+   "text": "Spells add 1 Burn to the enemy.",
+   "rules": [
+    {
+     "on": "spellCast",
+     "do": [
+      {
+       "act": "status",
+       "to": "enemy",
+       "status": "burn",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alchemist",
+   "slots": [
+    "hat"
+   ],
+   "minRarity": 1,
+   "name": "of the Alchemist",
+   "text": "At the end of your turn, gain Armor equal to the enemy's Poison.",
+   "rules": [
+    {
+     "on": "turnEnd",
+     "do": [
+      {
+       "act": "status",
+       "to": "player",
+       "status": "armor",
+       "amount": {
+        "from": "enemy.poison"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ash",
+   "slots": [
+    "hat"
+   ],
+   "minRarity": 1,
+   "name": "of Ash",
+   "text": "At the end of your turn, gain Armor equal to the enemy's Burn.",
+   "rules": [
+    {
+     "on": "turnEnd",
+     "do": [
+      {
+       "act": "status",
+       "to": "player",
+       "status": "armor",
+       "amount": {
+        "from": "enemy.burn"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "slots": [
+    "hat"
+   ],
+   "minRarity": 1,
+   "name": "of Focus",
+   "text": "Correct answers give 1 Charge.",
+   "rules": [
+    {
+     "on": "answerCorrect",
+     "do": [
+      {
+       "act": "status",
+       "to": "player",
+       "status": "charge",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "echo",
+   "slots": [
+    "hat"
+   ],
+   "minRarity": 1,
+   "name": "of Echoes",
+   "text": "Spells that cost 3 or more refund 1 energy.",
+   "rules": [
+    {
+     "on": "spellCast",
+     "do": [
+      {
+       "act": "energy",
+       "amount": 1
+      }
+     ],
+     "if": [
+      [
+       "spell.cost",
+       ">=",
+       3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contagion",
+   "slots": [
+    "robe"
+   ],
+   "minRarity": 1,
+   "name": "of Contagion",
+   "text": "Heal 1 HP whenever Poison ticks.",
+   "rules": [
+    {
+     "on": "poisonTick",
+     "do": [
+      {
+       "act": "heal",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thorns",
+   "slots": [
+    "robe"
+   ],
+   "minRarity": 1,
+   "name": "of Thorns",
+   "text": "When Armor absorbs damage, deal that much damage to the enemy.",
+   "rules": [
+    {
+     "on": "armorAbsorb",
+     "do": [
+      {
+       "act": "damage",
+       "amount": {
+        "from": "amount"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smolder",
+   "slots": [
+    "robe"
+   ],
+   "minRarity": 1,
+   "name": "of Smoldering",
+   "text": "Spells deal +1 damage per Burn on the enemy.",
+   "rules": [
+    {
+     "mod": "damage",
+     "amount": {
+      "from": "enemy.burn"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bulwark",
+   "slots": [
+    "robe"
+   ],
+   "minRarity": 1,
+   "name": "of the Bulwark",
+   "text": "Gain 2 Armor at the start of every turn.",
+   "rules": [
+    {
+     "on": "turnStart",
+     "do": [
+      {
+       "act": "status",
+       "to": "player",
+       "status": "armor",
+       "amount": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "runner",
+   "slots": [
+    "shoes"
+   ],
+   "minRarity": 1,
+   "name": "of the Plague Runner",
+   "text": "Gain 1 energy whenever Poison ticks.",
+   "rules": [
+    {
+     "on": "poisonTick",
+     "do": [
+      {
+       "act": "energy",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lightning",
+   "slots": [
+    "shoes"
+   ],
+   "minRarity": 1,
+   "name": "of Stored Lightning",
+   "text": "At the end of your turn, gain Charge equal to half your unspent energy.",
+   "rules": [
+    {
+     "on": "turnEnd",
+     "do": [
+      {
+       "act": "status",
+       "to": "player",
+       "status": "charge",
+       "amount": {
+        "from": "energy",
+        "mult": 0.5
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skirmisher",
+   "slots": [
+    "shoes"
+   ],
+   "minRarity": 1,
+   "name": "of the Skirmisher",
+   "text": "When the enemy misses you, gain 2 energy.",
+   "rules": [
+    {
+     "on": "enemyMiss",
+     "do": [
+      {
+       "act": "energy",
+       "amount": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "static",
+   "slots": [
+    "shoes"
+   ],
+   "minRarity": 1,
+   "name": "of Static",
+   "text": "Wrong answers give 2 Charge.",
+   "rules": [
+    {
+     "on": "answerWrong",
+     "do": [
+      {
+       "act": "status",
+       "to": "player",
+       "status": "charge",
+       "amount": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frostbite",
+   "slots": [
+    "weapon"
+   ],
+   "minRarity": 1,
+   "name": "of Frostbite",
+   "text": "Spells apply 1 Weaken to the enemy.",
+   "rules": [
+    {
+     "on": "spellCast",
+     "do": [
+      {
+       "act": "status",
+       "to": "enemy",
+       "status": "weaken",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shatter",
+   "slots": [
+    "weapon"
+   ],
+   "minRarity": 2,
+   "name": "of Shattering",
+   "text": "Spells deal +1 damage for every 2 Weaken on the enemy.",
+   "rules": [
+    {
+     "mod": "damage",
+     "amount": {
+      "from": "enemy.weaken",
+      "mult": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "glacial",
+   "slots": [
+    "hat"
+   ],
+   "minRarity": 1,
+   "name": "of the Glacial Mind",
+   "text": "Correct answers apply 1 Weaken to the enemy.",
+   "rules": [
+    {
+     "on": "answerCorrect",
+     "do": [
+      {
+       "act": "status",
+       "to": "enemy",
+       "status": "weaken",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rime",
+   "slots": [
+    "hat"
+   ],
+   "minRarity": 1,
+   "name": "of Rime",
+   "text": "At the end of your turn, gain Armor equal to the enemy's Weaken.",
+   "rules": [
+    {
+     "on": "turnEnd",
+     "do": [
+      {
+       "act": "status",
+       "to": "player",
+       "status": "armor",
+       "amount": {
+        "from": "enemy.weaken"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frostward",
+   "slots": [
+    "robe"
+   ],
+   "minRarity": 1,
+   "name": "of the Frost Ward",
+   "text": "When the enemy is Weakened, gain 2 Armor.",
+   "rules": [
+    {
+     "on": "enemyWeakened",
+     "do": [
+      {
+       "act": "status",
+       "to": "player",
+       "status": "armor",
+       "amount": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chill",
+   "slots": [
+    "robe"
+   ],
+   "minRarity": 1,
+   "name": "of the Creeping Chill",
+   "text": "Whenever Poison ticks, apply 1 Weaken to the enemy.",
+   "rules": [
+    {
+     "on": "poisonTick",
+     "do": [
+      {
+       "act": "status",
+       "to": "enemy",
+       "status": "weaken",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stride",
+   "slots": [
+    "shoes"
+   ],
+   "minRarity": 1,
+   "name": "of the Winter Stride",
+   "text": "When the enemy is Weakened, gain 1 energy.",
+   "rules": [
+    {
+     "on": "enemyWeakened",
+     "do": [
+      {
+       "act": "energy",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flask",
+   "slots": [
+    "hat",
+    "robe",
+    "shoes"
+   ],
+   "minRarity": 1,
+   "name": "",
+   "text": "Drinking a potion applies {n} {Status}.",
+   "variants": [
+    {
+     "status": "weaken",
+     "name": "of the Chilled Flask"
+    },
+    {
+     "status": "burn",
+     "name": "of the Ember Flask"
+    },
+    {
+     "status": "poison",
+     "name": "of the Venom Flask"
+    }
+   ],
+   "amounts": [
+    2,
+    2,
+    3,
+    4
+   ],
+   "rules": [
+    {
+     "on": "potionDrink",
+     "do": [
+      {
+       "act": "status",
+       "to": "enemy",
+       "status": "{status}",
+       "amount": "{n}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "viper",
+   "slots": [
+    "weapon"
+   ],
+   "minRarity": 1,
+   "name": "of the Viper",
+   "text": "Spells apply 1 Poison to the enemy.",
+   "rules": [
+    {
+     "on": "spellCast",
+     "do": [
+      {
+       "act": "status",
+       "to": "enemy",
+       "status": "poison",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toxicstep",
+   "slots": [
+    "shoes"
+   ],
+   "minRarity": 1,
+   "name": "of the Toxic Step",
+   "text": "Correct answers apply 1 Poison to the enemy.",
+   "rules": [
+    {
+     "on": "answerCorrect",
+     "do": [
+      {
+       "act": "status",
+       "to": "enemy",
+       "status": "poison",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "traitChance": [
+  0,
+  0.3,
+  0.65,
+  1
+ ]
+}

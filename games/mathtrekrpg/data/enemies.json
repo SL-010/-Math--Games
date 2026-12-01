@@ -1,0 +1,2430 @@
+[
+ {
+  "id": "regular_dude",
+  "name": "Regular Dude",
+  "tier": "monster",
+  "hp": 20,
+  "damage": 3,
+  "gold": [
+   8,
+   14
+  ],
+  "emoji": "🧑",
+  "description": "An ordinary guy in overalls who really wants a fight.",
+  "sheet": {
+   "frameSize": 128,
+   "scale": 2.5,
+   "cropTop": 50,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/regular_dude/Idle.png",
+     "frames": 6
+    },
+    "Walk": {
+     "src": "assets/enemies/regular_dude/Walk.png",
+     "frames": 10
+    },
+    "Run": {
+     "src": "assets/enemies/regular_dude/Run.png",
+     "frames": 10
+    },
+    "Attack": {
+     "src": "assets/enemies/regular_dude/Attack.png",
+     "frames": 5
+    },
+    "Hurt": {
+     "src": "assets/enemies/regular_dude/Hurt.png",
+     "frames": 3
+    },
+    "Dead": {
+     "src": "assets/enemies/regular_dude/Dead.png",
+     "frames": 4
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle",
+     "Walk"
+    ],
+    "attack": [
+     "Attack"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "missChance": 0.3,
+  "habitat": "meadow"
+ },
+ {
+  "id": "binomial_bear",
+  "name": "Binomial Bear",
+  "tier": "monster",
+  "hp": 30,
+  "damage": 4,
+  "gold": [
+   10,
+   18
+  ],
+  "emoji": "🐻",
+  "sprite": "assets/enemies/binomial_bear.svg",
+  "description": "Two halves, one very angry bear.",
+  "missChance": 0.2,
+  "habitat": "forest"
+ },
+ {
+  "id": "yokai",
+  "name": "Yokai",
+  "tier": "elite",
+  "hp": 45,
+  "damage": 6,
+  "gold": [
+   22,
+   34
+  ],
+  "emoji": "👺",
+  "description": "A spirit of the old tales.",
+  "variants": [
+   {
+    "id": "karasu_tengu",
+    "description": "A crow-masked tengu who strikes from the shadows.",
+    "sheet": {
+     "frameSize": 128,
+     "scale": 2.5,
+     "cropTop": 30,
+     "fps": 10,
+     "flip": true,
+     "states": {
+      "idle": [
+       "Idle",
+       "Idle_2",
+       "Walk"
+      ],
+      "attack": [
+       "Attack_1",
+       "Attack_2",
+       "Attack_3"
+      ],
+      "hurt": [
+       "Hurt"
+      ],
+      "dead": [
+       "Dead"
+      ]
+     },
+     "animations": {
+      "Idle": {
+       "src": "assets/enemies/yokai/karasu_tengu/Idle.png",
+       "frames": 6
+      },
+      "Idle_2": {
+       "src": "assets/enemies/yokai/karasu_tengu/Idle_2.png",
+       "frames": 5
+      },
+      "Walk": {
+       "src": "assets/enemies/yokai/karasu_tengu/Walk.png",
+       "frames": 8
+      },
+      "Attack_1": {
+       "src": "assets/enemies/yokai/karasu_tengu/Attack_1.png",
+       "frames": 6
+      },
+      "Attack_2": {
+       "src": "assets/enemies/yokai/karasu_tengu/Attack_2.png",
+       "frames": 4
+      },
+      "Attack_3": {
+       "src": "assets/enemies/yokai/karasu_tengu/Attack_3.png",
+       "frames": 3
+      },
+      "Hurt": {
+       "src": "assets/enemies/yokai/karasu_tengu/Hurt.png",
+       "frames": 3
+      },
+      "Dead": {
+       "src": "assets/enemies/yokai/karasu_tengu/Dead.png",
+       "frames": 6
+      }
+     }
+    }
+   },
+   {
+    "id": "kitsune",
+    "description": "A graceful nine-tailed fox spirit with a wicked grin.",
+    "sheet": {
+     "frameSize": 128,
+     "scale": 2.5,
+     "cropTop": 30,
+     "fps": 10,
+     "flip": true,
+     "states": {
+      "idle": [
+       "Idle",
+       "Idle_2",
+       "Walk"
+      ],
+      "attack": [
+       "Attack_1",
+       "Attack_2",
+       "Attack_3"
+      ],
+      "hurt": [
+       "Hurt"
+      ],
+      "dead": [
+       "Dead"
+      ]
+     },
+     "animations": {
+      "Idle": {
+       "src": "assets/enemies/yokai/kitsune/Idle.png",
+       "frames": 8
+      },
+      "Idle_2": {
+       "src": "assets/enemies/yokai/kitsune/Idle_2.png",
+       "frames": 6
+      },
+      "Walk": {
+       "src": "assets/enemies/yokai/kitsune/Walk.png",
+       "frames": 8
+      },
+      "Attack_1": {
+       "src": "assets/enemies/yokai/kitsune/Attack_1.png",
+       "frames": 10
+      },
+      "Attack_2": {
+       "src": "assets/enemies/yokai/kitsune/Attack_2.png",
+       "frames": 10
+      },
+      "Attack_3": {
+       "src": "assets/enemies/yokai/kitsune/Attack_3.png",
+       "frames": 7
+      },
+      "Hurt": {
+       "src": "assets/enemies/yokai/kitsune/Hurt.png",
+       "frames": 2
+      },
+      "Dead": {
+       "src": "assets/enemies/yokai/kitsune/Dead.png",
+       "frames": 10
+      }
+     }
+    }
+   },
+   {
+    "id": "yamabushi_tengu",
+    "description": "A red-nosed mountain tengu with a bad temper.",
+    "sheet": {
+     "frameSize": 128,
+     "scale": 2.5,
+     "cropTop": 24,
+     "fps": 10,
+     "flip": true,
+     "states": {
+      "idle": [
+       "Idle",
+       "Idle_2",
+       "Walk"
+      ],
+      "attack": [
+       "Attack_1",
+       "Attack_2",
+       "Attack_3"
+      ],
+      "hurt": [
+       "Hurt"
+      ],
+      "dead": [
+       "Dead"
+      ]
+     },
+     "animations": {
+      "Idle": {
+       "src": "assets/enemies/yokai/yamabushi_tengu/Idle.png",
+       "frames": 6
+      },
+      "Idle_2": {
+       "src": "assets/enemies/yokai/yamabushi_tengu/Idle_2.png",
+       "frames": 5
+      },
+      "Walk": {
+       "src": "assets/enemies/yokai/yamabushi_tengu/Walk.png",
+       "frames": 8
+      },
+      "Attack_1": {
+       "src": "assets/enemies/yokai/yamabushi_tengu/Attack_1.png",
+       "frames": 3
+      },
+      "Attack_2": {
+       "src": "assets/enemies/yokai/yamabushi_tengu/Attack_2.png",
+       "frames": 6
+      },
+      "Attack_3": {
+       "src": "assets/enemies/yokai/yamabushi_tengu/Attack_3.png",
+       "frames": 4
+      },
+      "Hurt": {
+       "src": "assets/enemies/yokai/yamabushi_tengu/Hurt.png",
+       "frames": 3
+      },
+      "Dead": {
+       "src": "assets/enemies/yokai/yamabushi_tengu/Dead.png",
+       "frames": 6
+      }
+     }
+    }
+   }
+  ],
+  "missChance": 0.12,
+  "habitat": "forest"
+ },
+ {
+  "id": "werewolf",
+  "name": "WhereWolf",
+  "tier": "elite",
+  "hp": 50,
+  "damage": 7,
+  "gold": [
+   24,
+   36
+  ],
+  "emoji": "🐺",
+  "description": "A beast of the moonlit road.",
+  "variants": [
+   {
+    "id": "black_werewolf",
+    "description": "A shadowy werewolf that hunts in the dark.",
+    "sheet": {
+     "frameSize": 128,
+     "scale": 2.5,
+     "cropTop": 30,
+     "fps": 10,
+     "flip": true,
+     "states": {
+      "idle": [
+       "Idle",
+       "Walk"
+      ],
+      "attack": [
+       "Attack_1",
+       "Attack_2",
+       "Attack_3"
+      ],
+      "hurt": [
+       "Hurt"
+      ],
+      "dead": [
+       "Dead"
+      ]
+     },
+     "animations": {
+      "Idle": {
+       "src": "assets/enemies/werewolf/black_werewolf/Idle.png",
+       "frames": 8
+      },
+      "Walk": {
+       "src": "assets/enemies/werewolf/black_werewolf/Walk.png",
+       "frames": 11
+      },
+      "Attack_1": {
+       "src": "assets/enemies/werewolf/black_werewolf/Attack_1.png",
+       "frames": 6
+      },
+      "Attack_2": {
+       "src": "assets/enemies/werewolf/black_werewolf/Attack_2.png",
+       "frames": 4
+      },
+      "Attack_3": {
+       "src": "assets/enemies/werewolf/black_werewolf/Attack_3.png",
+       "frames": 5
+      },
+      "Hurt": {
+       "src": "assets/enemies/werewolf/black_werewolf/Hurt.png",
+       "frames": 2
+      },
+      "Dead": {
+       "src": "assets/enemies/werewolf/black_werewolf/Dead.png",
+       "frames": 2
+      }
+     }
+    }
+   },
+   {
+    "id": "red_werewolf",
+    "description": "A blood-red werewolf with a terrible temper.",
+    "sheet": {
+     "frameSize": 128,
+     "scale": 2.5,
+     "cropTop": 30,
+     "fps": 10,
+     "flip": true,
+     "states": {
+      "idle": [
+       "Idle",
+       "Walk"
+      ],
+      "attack": [
+       "Attack_1",
+       "Attack_2",
+       "Attack_3"
+      ],
+      "hurt": [
+       "Hurt"
+      ],
+      "dead": [
+       "Dead"
+      ]
+     },
+     "animations": {
+      "Idle": {
+       "src": "assets/enemies/werewolf/red_werewolf/Idle.png",
+       "frames": 8
+      },
+      "Walk": {
+       "src": "assets/enemies/werewolf/red_werewolf/Walk.png",
+       "frames": 11
+      },
+      "Attack_1": {
+       "src": "assets/enemies/werewolf/red_werewolf/Attack_1.png",
+       "frames": 6
+      },
+      "Attack_2": {
+       "src": "assets/enemies/werewolf/red_werewolf/Attack_2.png",
+       "frames": 4
+      },
+      "Attack_3": {
+       "src": "assets/enemies/werewolf/red_werewolf/Attack_3.png",
+       "frames": 5
+      },
+      "Hurt": {
+       "src": "assets/enemies/werewolf/red_werewolf/Hurt.png",
+       "frames": 2
+      },
+      "Dead": {
+       "src": "assets/enemies/werewolf/red_werewolf/Dead.png",
+       "frames": 2
+      }
+     }
+    }
+   },
+   {
+    "id": "white_werewolf",
+    "description": "A pale, frost-furred werewolf.",
+    "sheet": {
+     "frameSize": 128,
+     "scale": 2.5,
+     "cropTop": 30,
+     "fps": 10,
+     "flip": true,
+     "states": {
+      "idle": [
+       "Idle",
+       "Walk"
+      ],
+      "attack": [
+       "Attack_1",
+       "Attack_2",
+       "Attack_3"
+      ],
+      "hurt": [
+       "Hurt"
+      ],
+      "dead": [
+       "Dead"
+      ]
+     },
+     "animations": {
+      "Idle": {
+       "src": "assets/enemies/werewolf/white_werewolf/Idle.png",
+       "frames": 8
+      },
+      "Walk": {
+       "src": "assets/enemies/werewolf/white_werewolf/Walk.png",
+       "frames": 11
+      },
+      "Attack_1": {
+       "src": "assets/enemies/werewolf/white_werewolf/Attack_1.png",
+       "frames": 6
+      },
+      "Attack_2": {
+       "src": "assets/enemies/werewolf/white_werewolf/Attack_2.png",
+       "frames": 4
+      },
+      "Attack_3": {
+       "src": "assets/enemies/werewolf/white_werewolf/Attack_3.png",
+       "frames": 5
+      },
+      "Hurt": {
+       "src": "assets/enemies/werewolf/white_werewolf/Hurt.png",
+       "frames": 2
+      },
+      "Dead": {
+       "src": "assets/enemies/werewolf/white_werewolf/Dead.png",
+       "frames": 2
+      }
+     }
+    }
+   }
+  ],
+  "missChance": 0.1,
+  "habitat": "forest"
+ },
+ {
+  "id": "dragon_lord",
+  "name": "Dragon Lord",
+  "tier": "boss",
+  "hp": 130,
+  "damage": 9,
+  "gold": [
+   80,
+   100
+  ],
+  "emoji": "🐉",
+  "sprite": "assets/enemies/dragon_lord.png",
+  "description": "Guardian of the deeper realm. Something older still waits beyond.",
+  "level": 2,
+  "missChance": 0.03,
+  "intro": "YOU'VE DISTURBED THE SLUMBER OF THE LEGENDARY DRAGON LORD!! PREPARE YOURSELF FOR HIS FURY!!",
+  "introStyle": "dragon",
+  "introSeconds": 9,
+  "ability": {
+   "id": "burnAttack",
+   "name": "Inferno",
+   "amount": 5,
+   "text": "Every attack that doesn't miss gives you 5 Burn. Burn deals damage equal to its stacks each turn (Armor absorbs it), then fades by 1."
+  }
+ },
+ {
+  "id": "tank",
+  "name": "TANK",
+  "tier": "monster",
+  "level": 2,
+  "hp": 16,
+  "damage": 5,
+  "gold": [
+   14,
+   24
+  ],
+  "missChance": 0.18,
+  "emoji": "🪖",
+  "description": "A rumbling armored tank.",
+  "sheet": {
+   "frameWidth": 320,
+   "frameHeight": 256,
+   "scale": 0.9,
+   "cropTop": 0,
+   "fps": 10,
+   "flip": false,
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   },
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/tank/Idle.png",
+     "frames": 4
+    },
+    "Attack": {
+     "src": "assets/enemies/tank/Attack.png",
+     "frames": 8
+    },
+    "Hurt": {
+     "src": "assets/enemies/tank/Hurt.png",
+     "frames": 3
+    },
+    "Dead": {
+     "src": "assets/enemies/tank/Dead.png",
+     "frames": 9
+    }
+   }
+  },
+  "armor": 30,
+  "ability": {
+   "id": "plating",
+   "name": "Plating",
+   "text": "Armor soaks your spell damage and Burn before it reaches HP. Poison ignores it."
+  }
+ },
+ {
+  "id": "clanker",
+  "name": "Clanker",
+  "tier": "monster",
+  "level": 2,
+  "hp": 40,
+  "damage": 6,
+  "gold": [
+   14,
+   24
+  ],
+  "missChance": 0.15,
+  "emoji": "🤖",
+  "description": "A rattling robot.",
+  "variants": [
+   {
+    "id": "destroyer",
+    "description": "A hulking war machine that never stops clanking.",
+    "sheet": {
+     "frameSize": 128,
+     "scale": 2.5,
+     "cropTop": 44,
+     "fps": 10,
+     "flip": true,
+     "states": {
+      "idle": [
+       "Idle",
+       "Walk"
+      ],
+      "attack": [
+       "Attack_1",
+       "Attack_2",
+       "Shot_1",
+       "Shot_2"
+      ],
+      "hurt": [
+       "Hurt"
+      ],
+      "dead": [
+       "Dead"
+      ]
+     },
+     "animations": {
+      "Attack_1": {
+       "src": "assets/enemies/clanker/destroyer/Attack_1.png",
+       "frames": 4
+      },
+      "Attack_2": {
+       "src": "assets/enemies/clanker/destroyer/Attack_2.png",
+       "frames": 3
+      },
+      "Dead": {
+       "src": "assets/enemies/clanker/destroyer/Dead.png",
+       "frames": 7
+      },
+      "Hurt": {
+       "src": "assets/enemies/clanker/destroyer/Hurt.png",
+       "frames": 3
+      },
+      "Idle": {
+       "src": "assets/enemies/clanker/destroyer/Idle.png",
+       "frames": 5
+      },
+      "Shot_1": {
+       "src": "assets/enemies/clanker/destroyer/Shot_1.png",
+       "frames": 8
+      },
+      "Shot_2": {
+       "src": "assets/enemies/clanker/destroyer/Shot_2.png",
+       "frames": 8
+      },
+      "Walk": {
+       "src": "assets/enemies/clanker/destroyer/Walk.png",
+       "frames": 8
+      }
+     }
+    }
+   },
+   {
+    "id": "infantryman",
+    "description": "A standard-issue tin soldier, rusty but dangerous.",
+    "sheet": {
+     "frameSize": 128,
+     "scale": 2.5,
+     "cropTop": 44,
+     "fps": 10,
+     "flip": true,
+     "states": {
+      "idle": [
+       "Idle",
+       "Walk"
+      ],
+      "attack": [
+       "Attack_1",
+       "Attack_2",
+       "Shot_1",
+       "Shot_2"
+      ],
+      "hurt": [
+       "Hurt"
+      ],
+      "dead": [
+       "Dead"
+      ]
+     },
+     "animations": {
+      "Attack_1": {
+       "src": "assets/enemies/clanker/infantryman/Attack_1.png",
+       "frames": 17
+      },
+      "Attack_2": {
+       "src": "assets/enemies/clanker/infantryman/Attack_2.png",
+       "frames": 4
+      },
+      "Dead": {
+       "src": "assets/enemies/clanker/infantryman/Dead.png",
+       "frames": 5
+      },
+      "Hurt": {
+       "src": "assets/enemies/clanker/infantryman/Hurt.png",
+       "frames": 4
+      },
+      "Idle": {
+       "src": "assets/enemies/clanker/infantryman/Idle.png",
+       "frames": 6
+      },
+      "Shot_1": {
+       "src": "assets/enemies/clanker/infantryman/Shot_1.png",
+       "frames": 11
+      },
+      "Shot_2": {
+       "src": "assets/enemies/clanker/infantryman/Shot_2.png",
+       "frames": 5
+      },
+      "Walk": {
+       "src": "assets/enemies/clanker/infantryman/Walk.png",
+       "frames": 6
+      }
+     }
+    }
+   },
+   {
+    "id": "swordsman",
+    "description": "A dual-blade bot crackling with electricity.",
+    "sheet": {
+     "frameSize": 128,
+     "scale": 2.5,
+     "cropTop": 44,
+     "fps": 10,
+     "flip": true,
+     "states": {
+      "idle": [
+       "Idle"
+      ],
+      "attack": [
+       "Attack_1",
+       "Attack_2",
+       "Attack_3",
+       "Attack_4"
+      ],
+      "hurt": [
+       "Hurt"
+      ],
+      "dead": [
+       "Dead"
+      ]
+     },
+     "animations": {
+      "Attack_1": {
+       "src": "assets/enemies/clanker/swordsman/Attack_1.png",
+       "frames": 4
+      },
+      "Attack_2": {
+       "src": "assets/enemies/clanker/swordsman/Attack_2.png",
+       "frames": 2
+      },
+      "Attack_3": {
+       "src": "assets/enemies/clanker/swordsman/Attack_3.png",
+       "frames": 2
+      },
+      "Attack_4": {
+       "src": "assets/enemies/clanker/swordsman/Attack_4.png",
+       "frames": 4
+      },
+      "Dead": {
+       "src": "assets/enemies/clanker/swordsman/Dead.png",
+       "frames": 4
+      },
+      "Hurt": {
+       "src": "assets/enemies/clanker/swordsman/Hurt.png",
+       "frames": 3
+      },
+      "Idle": {
+       "src": "assets/enemies/clanker/swordsman/Idle.png",
+       "frames": 5
+      }
+     }
+    }
+   }
+  ],
+  "habitat": "cave",
+  "armor": 8,
+  "ability": {
+   "id": "plating",
+   "name": "Plating",
+   "text": "Armor soaks your spell damage and Burn before it reaches HP. Poison ignores it."
+  }
+ },
+ {
+  "id": "first_car",
+  "name": "Your First Car",
+  "tier": "elite",
+  "level": 2,
+  "hp": 70,
+  "damage": 8,
+  "gold": [
+   30,
+   44
+  ],
+  "missChance": 0.1,
+  "emoji": "🚗",
+  "description": "Your trusty old ride, now with a grudge.",
+  "variants": [
+   {
+    "id": "jeep",
+    "description": "A beat-up little jeep that has seen better decades.",
+    "sheet": {
+     "frameSize": 192,
+     "scale": 2.1,
+     "cropTop": 70,
+     "fps": 10,
+     "flip": true,
+     "states": {
+      "idle": [
+       "Idle",
+       "Headlight"
+      ],
+      "attack": [
+       "Ride"
+      ],
+      "hurt": [
+       "Damage"
+      ],
+      "dead": [
+       "Destroyed"
+      ]
+     },
+     "animations": {
+      "Idle": {
+       "src": "assets/enemies/first_car/jeep/Idle.png",
+       "frames": 4
+      },
+      "Headlight": {
+       "src": "assets/enemies/first_car/jeep/Headlight.png",
+       "frames": 3
+      },
+      "Ride": {
+       "src": "assets/enemies/first_car/jeep/Ride.png",
+       "frames": 8
+      },
+      "Damage": {
+       "src": "assets/enemies/first_car/jeep/Damage.png",
+       "frames": 3
+      },
+      "Destroyed": {
+       "src": "assets/enemies/first_car/jeep/Destroyed.png",
+       "frames": 11
+      }
+     }
+    }
+   },
+   {
+    "id": "suv",
+    "description": "A big red family SUV with something to prove.",
+    "sheet": {
+     "frameSize": 256,
+     "scale": 1.47,
+     "cropTop": 95,
+     "fps": 10,
+     "flip": true,
+     "states": {
+      "idle": [
+       "Idle",
+       "Headlight"
+      ],
+      "attack": [
+       "Ride"
+      ],
+      "hurt": [
+       "Damage"
+      ],
+      "dead": [
+       "Destroyed"
+      ]
+     },
+     "animations": {
+      "Idle": {
+       "src": "assets/enemies/first_car/suv/Idle.png",
+       "frames": 3
+      },
+      "Headlight": {
+       "src": "assets/enemies/first_car/suv/Headlight.png",
+       "frames": 4
+      },
+      "Ride": {
+       "src": "assets/enemies/first_car/suv/Ride.png",
+       "frames": 8
+      },
+      "Damage": {
+       "src": "assets/enemies/first_car/suv/Damage.png",
+       "frames": 5
+      },
+      "Destroyed": {
+       "src": "assets/enemies/first_car/suv/Destroyed.png",
+       "frames": 10
+      }
+     }
+    }
+   },
+   {
+    "id": "hatchback",
+    "description": "A rusty yellow hatchback. It still smells like fries.",
+    "sheet": {
+     "frameSize": 192,
+     "scale": 2.3,
+     "cropTop": 70,
+     "fps": 10,
+     "flip": true,
+     "states": {
+      "idle": [
+       "Idle",
+       "Headlight"
+      ],
+      "attack": [
+       "Ride"
+      ],
+      "hurt": [
+       "Damage"
+      ],
+      "dead": [
+       "Destroyed"
+      ]
+     },
+     "animations": {
+      "Idle": {
+       "src": "assets/enemies/first_car/hatchback/Idle.png",
+       "frames": 1
+      },
+      "Headlight": {
+       "src": "assets/enemies/first_car/hatchback/Headlight.png",
+       "frames": 3
+      },
+      "Ride": {
+       "src": "assets/enemies/first_car/hatchback/Ride.png",
+       "frames": 8
+      },
+      "Damage": {
+       "src": "assets/enemies/first_car/hatchback/Damage.png",
+       "frames": 3
+      },
+      "Destroyed": {
+       "src": "assets/enemies/first_car/hatchback/Destroyed.png",
+       "frames": 10
+      }
+     }
+    }
+   }
+  ],
+  "habitat": "meadow"
+ },
+ {
+  "id": "giant_scorpion",
+  "name": "Giant Scorpion",
+  "tier": "elite",
+  "level": 2,
+  "hp": 62,
+  "damage": 9,
+  "gold": [
+   30,
+   44
+  ],
+  "missChance": 0.08,
+  "emoji": "🦂",
+  "placeholder": true,
+  "description": "Placeholder level 2 elite.",
+  "habitat": "desert"
+ },
+ {
+  "id": "your_crush",
+  "name": "Your Crush",
+  "tier": "boss",
+  "level": 1,
+  "hp": 110,
+  "damage": 9,
+  "gold": [
+   80,
+   100
+  ],
+  "emoji": "😍",
+  "nameDecor": [
+   "💕",
+   "💖",
+   "💗",
+   "💘"
+  ],
+  "intro": "😍💕 OMG, It's your crush! I think he likes you!! 💘🥰✨",
+  "description": "He's just so dreamy... and he brought you a gift.",
+  "variants": [
+   {
+    "id": "autumn",
+    "sheet": {
+     "frameWidth": 420,
+     "frameHeight": 300,
+     "scale": 0.85,
+     "cropTop": 35,
+     "fps": 10,
+     "flip": false,
+     "states": {
+      "idle": [
+       "Idle",
+       "Fun",
+       "Walk",
+       "Jump"
+      ],
+      "attack": [
+       "Gift"
+      ],
+      "hurt": [
+       "Hit"
+      ],
+      "dead": [
+       "Fall"
+      ]
+     },
+     "animations": {
+      "Idle": {
+       "src": "assets/enemies/your_crush/autumn/Idle.png",
+       "frames": 10
+      },
+      "Fun": {
+       "src": "assets/enemies/your_crush/autumn/Fun.png",
+       "frames": 10
+      },
+      "Walk": {
+       "src": "assets/enemies/your_crush/autumn/Walk.png",
+       "frames": 10
+      },
+      "Jump": {
+       "src": "assets/enemies/your_crush/autumn/Jump.png",
+       "frames": 10
+      },
+      "Gift": {
+       "src": "assets/enemies/your_crush/autumn/Gift.png",
+       "frames": 11
+      },
+      "Hit": {
+       "src": "assets/enemies/your_crush/autumn/Hit.png",
+       "frames": 10
+      },
+      "Fall": {
+       "src": "assets/enemies/your_crush/autumn/Fall.png",
+       "frames": 10
+      }
+     }
+    }
+   },
+   {
+    "id": "summer",
+    "sheet": {
+     "frameWidth": 420,
+     "frameHeight": 300,
+     "scale": 0.85,
+     "cropTop": 35,
+     "fps": 10,
+     "flip": false,
+     "states": {
+      "idle": [
+       "Idle",
+       "Fun",
+       "Walk",
+       "Jump"
+      ],
+      "attack": [
+       "Gift"
+      ],
+      "hurt": [
+       "Hit"
+      ],
+      "dead": [
+       "Fall"
+      ]
+     },
+     "animations": {
+      "Idle": {
+       "src": "assets/enemies/your_crush/summer/Idle.png",
+       "frames": 10
+      },
+      "Fun": {
+       "src": "assets/enemies/your_crush/summer/Fun.png",
+       "frames": 10
+      },
+      "Walk": {
+       "src": "assets/enemies/your_crush/summer/Walk.png",
+       "frames": 10
+      },
+      "Jump": {
+       "src": "assets/enemies/your_crush/summer/Jump.png",
+       "frames": 10
+      },
+      "Gift": {
+       "src": "assets/enemies/your_crush/summer/Gift.png",
+       "frames": 11
+      },
+      "Hit": {
+       "src": "assets/enemies/your_crush/summer/Hit.png",
+       "frames": 10
+      },
+      "Fall": {
+       "src": "assets/enemies/your_crush/summer/Fall.png",
+       "frames": 10
+      }
+     }
+    }
+   },
+   {
+    "id": "winter",
+    "sheet": {
+     "frameWidth": 420,
+     "frameHeight": 300,
+     "scale": 0.85,
+     "cropTop": 35,
+     "fps": 10,
+     "flip": false,
+     "states": {
+      "idle": [
+       "Idle",
+       "Fun",
+       "Walk",
+       "Jump"
+      ],
+      "attack": [
+       "Gift"
+      ],
+      "hurt": [
+       "Hit"
+      ],
+      "dead": [
+       "Fall"
+      ]
+     },
+     "animations": {
+      "Idle": {
+       "src": "assets/enemies/your_crush/winter/Idle.png",
+       "frames": 10
+      },
+      "Fun": {
+       "src": "assets/enemies/your_crush/winter/Fun.png",
+       "frames": 10
+      },
+      "Walk": {
+       "src": "assets/enemies/your_crush/winter/Walk.png",
+       "frames": 10
+      },
+      "Jump": {
+       "src": "assets/enemies/your_crush/winter/Jump.png",
+       "frames": 10
+      },
+      "Gift": {
+       "src": "assets/enemies/your_crush/winter/Gift.png",
+       "frames": 11
+      },
+      "Hit": {
+       "src": "assets/enemies/your_crush/winter/Hit.png",
+       "frames": 10
+      },
+      "Fall": {
+       "src": "assets/enemies/your_crush/winter/Fall.png",
+       "frames": 10
+      }
+     }
+    }
+   }
+  ],
+  "missChance": 0.05,
+  "habitat": "meadow"
+ },
+ {
+  "id": "naruto_chan",
+  "name": "Naruto-chan",
+  "tier": "monster",
+  "level": 1,
+  "hp": 24,
+  "damage": 4,
+  "gold": [
+   10,
+   16
+  ],
+  "missChance": 0.28,
+  "emoji": "🥷",
+  "description": "Believes in himself, ramen, and punching first. Has never finished a worksheet.",
+  "sheet": {
+   "frameSize": 128,
+   "scale": 2.4,
+   "cropTop": 42,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/naruto_chan/Idle.png",
+     "frames": 6
+    },
+    "Attack_1": {
+     "src": "assets/enemies/naruto_chan/Attack_1.png",
+     "frames": 4
+    },
+    "Attack_2": {
+     "src": "assets/enemies/naruto_chan/Attack_2.png",
+     "frames": 3
+    },
+    "Attack_3": {
+     "src": "assets/enemies/naruto_chan/Attack_3.png",
+     "frames": 4
+    },
+    "Hurt": {
+     "src": "assets/enemies/naruto_chan/Hurt.png",
+     "frames": 3
+    },
+    "Dead": {
+     "src": "assets/enemies/naruto_chan/Dead.png",
+     "frames": 3
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack_1",
+     "Attack_2",
+     "Attack_3"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "forest"
+ },
+ {
+  "id": "scythe_happens",
+  "name": "Scythe Happens",
+  "tier": "monster",
+  "level": 2,
+  "hp": 34,
+  "damage": 5,
+  "gold": [
+   14,
+   24
+  ],
+  "missChance": 0.22,
+  "emoji": "🥷",
+  "description": "Brooding ninja with a scythe and a tragic backstory. Reaps what you sow, and your HP.",
+  "sheet": {
+   "frameSize": 128,
+   "scale": 2.4,
+   "cropTop": 42,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/scythe_happens/Idle.png",
+     "frames": 6
+    },
+    "Attack_1": {
+     "src": "assets/enemies/scythe_happens/Attack_1.png",
+     "frames": 5
+    },
+    "Attack_2": {
+     "src": "assets/enemies/scythe_happens/Attack_2.png",
+     "frames": 3
+    },
+    "Attack_3": {
+     "src": "assets/enemies/scythe_happens/Attack_3.png",
+     "frames": 4
+    },
+    "Hurt": {
+     "src": "assets/enemies/scythe_happens/Hurt.png",
+     "frames": 2
+    },
+    "Dead": {
+     "src": "assets/enemies/scythe_happens/Dead.png",
+     "frames": 4
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack_1",
+     "Attack_2",
+     "Attack_3"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "snow",
+  "ability": {
+   "id": "reaperMark",
+   "name": "Reaper's Mark",
+   "bonus": 4,
+   "text": "A wrong answer marks you: its next hit deals +4 damage."
+  }
+ },
+ {
+  "id": "ronin_wasabi",
+  "name": "Ronin Wasabi",
+  "tier": "monster",
+  "level": 2,
+  "hp": 38,
+  "damage": 6,
+  "gold": [
+   16,
+   26
+  ],
+  "missChance": 0.14,
+  "emoji": "🗡️",
+  "description": "A masterless samurai: jobless, calm, and extremely spicy. Draws his katana faster than conclusions.",
+  "sheet": {
+   "frameSize": 128,
+   "scale": 2.4,
+   "cropTop": 42,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/ronin_wasabi/Idle.png",
+     "frames": 6
+    },
+    "Attack_1": {
+     "src": "assets/enemies/ronin_wasabi/Attack_1.png",
+     "frames": 6
+    },
+    "Attack_2": {
+     "src": "assets/enemies/ronin_wasabi/Attack_2.png",
+     "frames": 4
+    },
+    "Attack_3": {
+     "src": "assets/enemies/ronin_wasabi/Attack_3.png",
+     "frames": 3
+    },
+    "Hurt": {
+     "src": "assets/enemies/ronin_wasabi/Hurt.png",
+     "frames": 2
+    },
+    "Dead": {
+     "src": "assets/enemies/ronin_wasabi/Dead.png",
+     "frames": 3
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack_1",
+     "Attack_2",
+     "Attack_3"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "desert",
+  "ability": {
+   "id": "counterStance",
+   "name": "Counter Stance",
+   "every": 3,
+   "text": "Every 3rd turn it braces: your first spell that turn deals half damage."
+  }
+ },
+ {
+  "id": "logarithm_lizard",
+  "name": "Logarithm Lizard",
+  "tier": "monster",
+  "level": 3,
+  "hp": 44,
+  "damage": 7,
+  "gold": [
+   20,
+   32
+  ],
+  "missChance": 0.15,
+  "emoji": "🦎",
+  "description": "Slithers up your exponents and brings them back down to size.",
+  "sheet": {
+   "frameWidth": 145,
+   "frameHeight": 65,
+   "scale": 3.0,
+   "cropTop": 0,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/logarithm_lizard/Idle.png",
+     "frames": 8
+    },
+    "Attack": {
+     "src": "assets/enemies/logarithm_lizard/Attack.png",
+     "frames": 5
+    },
+    "Hurt": {
+     "src": "assets/enemies/logarithm_lizard/Hurt.png",
+     "frames": 4
+    },
+    "Dead": {
+     "src": "assets/enemies/logarithm_lizard/Dead.png",
+     "frames": 12
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "forest",
+  "ability": {
+   "id": "regrowth",
+   "name": "Regrowth",
+   "pct": 10,
+   "text": "Heals 10% of its max HP at the end of every turn."
+  }
+ },
+ {
+  "id": "prime_hatchling",
+  "name": "Prime Hatchling",
+  "tier": "monster",
+  "level": 3,
+  "hp": 36,
+  "damage": 8,
+  "gold": [
+   20,
+   32
+  ],
+  "missChance": 0.2,
+  "emoji": "🐲",
+  "description": "Divisible only by itself and by fire.",
+  "sheet": {
+   "frameWidth": 114,
+   "frameHeight": 43,
+   "scale": 3.6,
+   "cropTop": 0,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/prime_hatchling/Idle.png",
+     "frames": 8
+    },
+    "Attack": {
+     "src": "assets/enemies/prime_hatchling/Attack.png",
+     "frames": 6
+    },
+    "Hurt": {
+     "src": "assets/enemies/prime_hatchling/Hurt.png",
+     "frames": 4
+    },
+    "Dead": {
+     "src": "assets/enemies/prime_hatchling/Dead.png",
+     "frames": 8
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "crystal",
+  "ability": {
+   "id": "primeHide",
+   "name": "Prime Hide",
+   "primes": [
+    2,
+    3,
+    5
+   ],
+   "text": "Each turn its hide resists one prime: spells costing that much energy deal half damage."
+  }
+ },
+ {
+  "id": "genie_us",
+  "name": "Genie-us",
+  "tier": "monster",
+  "level": 3,
+  "hp": 38,
+  "damage": 6,
+  "gold": [
+   20,
+   34
+  ],
+  "missChance": 0.3,
+  "emoji": "🧞",
+  "description": "Grants exactly three wishes. All of them are extra homework.",
+  "sheet": {
+   "frameWidth": 109,
+   "frameHeight": 109,
+   "scale": 2.3,
+   "cropTop": 0,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/genie_us/Idle.png",
+     "frames": 8
+    },
+    "Attack": {
+     "src": "assets/enemies/genie_us/Attack.png",
+     "frames": 8
+    },
+    "Hurt": {
+     "src": "assets/enemies/genie_us/Hurt.png",
+     "frames": 4
+    },
+    "Dead": {
+     "src": "assets/enemies/genie_us/Dead.png",
+     "frames": 12
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "desert"
+ },
+ {
+  "id": "mean_medusa",
+  "name": "Mean Medusa",
+  "tier": "elite",
+  "level": 3,
+  "hp": 80,
+  "damage": 9,
+  "gold": [
+   40,
+   56
+  ],
+  "missChance": 0.15,
+  "emoji": "🐍",
+  "description": "Her snake hair has a mean, a median and a mode. All three bite.",
+  "sheet": {
+   "frameWidth": 100,
+   "frameHeight": 78,
+   "scale": 3.2,
+   "cropTop": 0,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/mean_medusa/Idle.png",
+     "frames": 8
+    },
+    "Attack": {
+     "src": "assets/enemies/mean_medusa/Attack.png",
+     "frames": 6
+    },
+    "Hurt": {
+     "src": "assets/enemies/mean_medusa/Hurt.png",
+     "frames": 4
+    },
+    "Dead": {
+     "src": "assets/enemies/mean_medusa/Dead.png",
+     "frames": 12
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "crystal"
+ },
+ {
+  "id": "lowest_common_demon",
+  "name": "Lowest Common Demon",
+  "tier": "elite",
+  "level": 3,
+  "hp": 90,
+  "damage": 10,
+  "gold": [
+   42,
+   60
+  ],
+  "missChance": 0.12,
+  "emoji": "😈",
+  "description": "Divides your HP and conquers what is left.",
+  "sheet": {
+   "frameWidth": 135,
+   "frameHeight": 125,
+   "scale": 2.2,
+   "cropTop": 0,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/lowest_common_demon/Idle.png",
+     "frames": 8
+    },
+    "Attack": {
+     "src": "assets/enemies/lowest_common_demon/Attack.png",
+     "frames": 8
+    },
+    "Hurt": {
+     "src": "assets/enemies/lowest_common_demon/Hurt.png",
+     "frames": 4
+    },
+    "Dead": {
+     "src": "assets/enemies/lowest_common_demon/Dead.png",
+     "frames": 12
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "cave"
+ },
+ {
+  "id": "infinity_dragon",
+  "name": "Infinity Dragon",
+  "tier": "elite",
+  "level": 3,
+  "hp": 105,
+  "damage": 10,
+  "gold": [
+   46,
+   60
+  ],
+  "missChance": 0.1,
+  "emoji": "🐉",
+  "description": "Its HP never ends... almost. It has been counting since before numbers existed.",
+  "sheet": {
+   "frameWidth": 175,
+   "frameHeight": 133,
+   "scale": 2.4,
+   "cropTop": 0,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/infinity_dragon/Idle.png",
+     "frames": 8
+    },
+    "Attack": {
+     "src": "assets/enemies/infinity_dragon/Attack.png",
+     "frames": 8
+    },
+    "Hurt": {
+     "src": "assets/enemies/infinity_dragon/Hurt.png",
+     "frames": 4
+    },
+    "Dead": {
+     "src": "assets/enemies/infinity_dragon/Dead.png",
+     "frames": 10
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "crystal"
+ },
+ {
+  "id": "fire_wizard",
+  "name": "Fire Wizard",
+  "tier": "monster",
+  "level": 1,
+  "hp": 26,
+  "damage": 5,
+  "gold": [
+   10,
+   17
+  ],
+  "missChance": 0.22,
+  "emoji": "🧙",
+  "habitat": "desert",
+  "description": "A hooded pyromancer who treats every problem as a fire hazard.",
+  "sheet": {
+   "frameSize": 128,
+   "scale": 2.5,
+   "cropTop": 28,
+   "fps": 10,
+   "flip": true,
+   "states": {
+    "idle": [
+     "Idle",
+     "Walk"
+    ],
+    "attack": [
+     "Attack_1",
+     "Attack_2",
+     "Fireball",
+     "Flame_jet"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   },
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/wizards/fire_wizard/Idle.png",
+     "frames": 7
+    },
+    "Walk": {
+     "src": "assets/enemies/wizards/fire_wizard/Walk.png",
+     "frames": 6
+    },
+    "Hurt": {
+     "src": "assets/enemies/wizards/fire_wizard/Hurt.png",
+     "frames": 3
+    },
+    "Dead": {
+     "src": "assets/enemies/wizards/fire_wizard/Dead.png",
+     "frames": 6
+    },
+    "Attack_1": {
+     "src": "assets/enemies/wizards/fire_wizard/Attack_1.png",
+     "frames": 4
+    },
+    "Attack_2": {
+     "src": "assets/enemies/wizards/fire_wizard/Attack_2.png",
+     "frames": 4
+    },
+    "Fireball": {
+     "src": "assets/enemies/wizards/fire_wizard/Fireball.png",
+     "frames": 8
+    },
+    "Flame_jet": {
+     "src": "assets/enemies/wizards/fire_wizard/Flame_jet.png",
+     "frames": 14
+    }
+   }
+  }
+ },
+ {
+  "id": "lightning_mage",
+  "name": "Lightning Mage",
+  "tier": "monster",
+  "level": 1,
+  "hp": 24,
+  "damage": 5,
+  "gold": [
+   10,
+   17
+  ],
+  "missChance": 0.25,
+  "emoji": "🧙",
+  "habitat": "crystal",
+  "description": "A crackling mage who is always a little bit static.",
+  "sheet": {
+   "frameSize": 128,
+   "scale": 2.5,
+   "cropTop": 28,
+   "fps": 10,
+   "flip": true,
+   "states": {
+    "idle": [
+     "Idle",
+     "Walk"
+    ],
+    "attack": [
+     "Attack_1",
+     "Attack_2",
+     "Light_ball",
+     "Light_charge"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   },
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/wizards/lightning_mage/Idle.png",
+     "frames": 7
+    },
+    "Walk": {
+     "src": "assets/enemies/wizards/lightning_mage/Walk.png",
+     "frames": 7
+    },
+    "Hurt": {
+     "src": "assets/enemies/wizards/lightning_mage/Hurt.png",
+     "frames": 3
+    },
+    "Dead": {
+     "src": "assets/enemies/wizards/lightning_mage/Dead.png",
+     "frames": 5
+    },
+    "Attack_1": {
+     "src": "assets/enemies/wizards/lightning_mage/Attack_1.png",
+     "frames": 10
+    },
+    "Attack_2": {
+     "src": "assets/enemies/wizards/lightning_mage/Attack_2.png",
+     "frames": 4
+    },
+    "Light_ball": {
+     "src": "assets/enemies/wizards/lightning_mage/Light_ball.png",
+     "frames": 7
+    },
+    "Light_charge": {
+     "src": "assets/enemies/wizards/lightning_mage/Light_charge.png",
+     "frames": 13
+    }
+   }
+  }
+ },
+ {
+  "id": "wandering_magician",
+  "name": "Wandering Magician",
+  "tier": "monster",
+  "level": 1,
+  "hp": 28,
+  "damage": 4,
+  "gold": [
+   10,
+   18
+  ],
+  "missChance": 0.2,
+  "emoji": "🧙",
+  "habitat": "forest",
+  "description": "A cloaked traveler with a very sharp spellbook.",
+  "sheet": {
+   "frameSize": 128,
+   "scale": 2.5,
+   "cropTop": 28,
+   "fps": 10,
+   "flip": true,
+   "states": {
+    "idle": [
+     "Idle",
+     "Walk"
+    ],
+    "attack": [
+     "Attack_1",
+     "Attack_2",
+     "Magic_arrow",
+     "Magic_sphere"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   },
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/wizards/wandering_magician/Idle.png",
+     "frames": 8
+    },
+    "Walk": {
+     "src": "assets/enemies/wizards/wandering_magician/Walk.png",
+     "frames": 7
+    },
+    "Hurt": {
+     "src": "assets/enemies/wizards/wandering_magician/Hurt.png",
+     "frames": 4
+    },
+    "Dead": {
+     "src": "assets/enemies/wizards/wandering_magician/Dead.png",
+     "frames": 4
+    },
+    "Attack_1": {
+     "src": "assets/enemies/wizards/wandering_magician/Attack_1.png",
+     "frames": 7
+    },
+    "Attack_2": {
+     "src": "assets/enemies/wizards/wandering_magician/Attack_2.png",
+     "frames": 9
+    },
+    "Magic_arrow": {
+     "src": "assets/enemies/wizards/wandering_magician/Magic_arrow.png",
+     "frames": 6
+    },
+    "Magic_sphere": {
+     "src": "assets/enemies/wizards/wandering_magician/Magic_sphere.png",
+     "frames": 16
+    }
+   }
+  }
+ },
+ {
+  "id": "slope_samurai",
+  "name": "Slope Samurai",
+  "tier": "monster",
+  "level": 4,
+  "hp": 46,
+  "damage": 8,
+  "gold": [
+   26,
+   38
+  ],
+  "missChance": 0.15,
+  "emoji": "🥷",
+  "description": "His blade has a rise of 8 over a run of 1. It's a very steep cut.",
+  "sheet": {
+   "frameWidth": 128,
+   "frameHeight": 128,
+   "scale": 3.6,
+   "cropTop": 55,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/slope_samurai/Idle.png",
+     "frames": 6
+    },
+    "Attack": {
+     "src": "assets/enemies/slope_samurai/Attack.png",
+     "frames": 4
+    },
+    "Hurt": {
+     "src": "assets/enemies/slope_samurai/Hurt.png",
+     "frames": 3
+    },
+    "Dead": {
+     "src": "assets/enemies/slope_samurai/Dead.png",
+     "frames": 6
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "forest"
+ },
+ {
+  "id": "tangent_archer",
+  "name": "Tangent Archer",
+  "tier": "monster",
+  "level": 4,
+  "hp": 40,
+  "damage": 9,
+  "gold": [
+   26,
+   38
+  ],
+  "missChance": 0.2,
+  "emoji": "🏹",
+  "description": "Always shoots off on a tangent, and somehow still hits you.",
+  "sheet": {
+   "frameWidth": 128,
+   "frameHeight": 128,
+   "scale": 3.2,
+   "cropTop": 21,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/tangent_archer/Idle.png",
+     "frames": 9
+    },
+    "Attack": {
+     "src": "assets/enemies/tangent_archer/Attack.png",
+     "frames": 5
+    },
+    "Hurt": {
+     "src": "assets/enemies/tangent_archer/Hurt.png",
+     "frames": 3
+    },
+    "Dead": {
+     "src": "assets/enemies/tangent_archer/Dead.png",
+     "frames": 5
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "meadow"
+ },
+ {
+  "id": "matrix_minotaur",
+  "name": "Matrix Minotaur",
+  "tier": "monster",
+  "level": 4,
+  "hp": 56,
+  "damage": 8,
+  "gold": [
+   28,
+   40
+  ],
+  "missChance": 0.12,
+  "emoji": "🐂",
+  "description": "Lost in a labyrinth of rows and columns. Not happy about the determinant.",
+  "sheet": {
+   "frameWidth": 128,
+   "frameHeight": 128,
+   "scale": 3.0,
+   "cropTop": 30,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/matrix_minotaur/Idle.png",
+     "frames": 10
+    },
+    "Attack": {
+     "src": "assets/enemies/matrix_minotaur/Attack.png",
+     "frames": 5
+    },
+    "Hurt": {
+     "src": "assets/enemies/matrix_minotaur/Hurt.png",
+     "frames": 3
+    },
+    "Dead": {
+     "src": "assets/enemies/matrix_minotaur/Dead.png",
+     "frames": 5
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "cave"
+ },
+ {
+  "id": "axis_minotaur",
+  "name": "Axis Minotaur",
+  "tier": "elite",
+  "level": 4,
+  "hp": 100,
+  "damage": 11,
+  "gold": [
+   50,
+   68
+  ],
+  "missChance": 0.1,
+  "emoji": "🪓",
+  "description": "Swings an axe along the x-axis, then the y-axis. Both hurt.",
+  "sheet": {
+   "frameWidth": 128,
+   "frameHeight": 128,
+   "scale": 3.2,
+   "cropTop": 29,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/axis_minotaur/Idle.png",
+     "frames": 10
+    },
+    "Attack": {
+     "src": "assets/enemies/axis_minotaur/Attack.png",
+     "frames": 5
+    },
+    "Hurt": {
+     "src": "assets/enemies/axis_minotaur/Hurt.png",
+     "frames": 3
+    },
+    "Dead": {
+     "src": "assets/enemies/axis_minotaur/Dead.png",
+     "frames": 5
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "cave",
+  "ability": {
+   "id": "lifesteal",
+   "name": "Bloodthirst",
+   "text": "Heals itself for the damage it deals to your health. Damage blocked by Armor doesn't count."
+  }
+ },
+ {
+  "id": "commander_radian",
+  "name": "Commander Radian",
+  "tier": "elite",
+  "level": 4,
+  "hp": 92,
+  "damage": 10,
+  "gold": [
+   50,
+   68
+  ],
+  "missChance": 0.12,
+  "emoji": "🎌",
+  "description": "Marches his troops in perfect circles, 2π at a time.",
+  "sheet": {
+   "frameWidth": 128,
+   "frameHeight": 128,
+   "scale": 3.4,
+   "cropTop": 31,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/commander_radian/Idle.png",
+     "frames": 5
+    },
+    "Attack": {
+     "src": "assets/enemies/commander_radian/Attack.png",
+     "frames": 4
+    },
+    "Hurt": {
+     "src": "assets/enemies/commander_radian/Hurt.png",
+     "frames": 2
+    },
+    "Dead": {
+     "src": "assets/enemies/commander_radian/Dead.png",
+     "frames": 6
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "snow",
+  "ability": {
+   "id": "regrowth",
+   "name": "Rally",
+   "flat": 20,
+   "text": "Heals 20 HP at the end of every turn, on top of his normal attack."
+  }
+ },
+ {
+  "id": "queen_asymptote",
+  "name": "Queen Asymptote",
+  "tier": "elite",
+  "level": 4,
+  "hp": 110,
+  "damage": 11,
+  "gold": [
+   50,
+   68
+  ],
+  "missChance": 0.08,
+  "emoji": "👑",
+  "description": "She gets closer every turn, but never stops hitting you.",
+  "sheet": {
+   "frameWidth": 128,
+   "frameHeight": 128,
+   "scale": 3.6,
+   "cropTop": 31,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/queen_asymptote/Idle.png",
+     "frames": 10
+    },
+    "Attack": {
+     "src": "assets/enemies/queen_asymptote/Attack.png",
+     "frames": 4
+    },
+    "Hurt": {
+     "src": "assets/enemies/queen_asymptote/Hurt.png",
+     "frames": 3
+    },
+    "Dead": {
+     "src": "assets/enemies/queen_asymptote/Dead.png",
+     "frames": 5
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "cave",
+  "ability": {
+   "id": "lifesteal",
+   "name": "Bloodthirst",
+   "text": "Heals itself for the damage it deals to your health. Damage blocked by Armor doesn't count."
+  }
+ },
+ {
+  "id": "lava_golem",
+  "name": "Lava Golem",
+  "tier": "boss",
+  "level": 4,
+  "hp": 210,
+  "damage": 12,
+  "gold": [
+   170,
+   220
+  ],
+  "missChance": 0.06,
+  "emoji": "🌋",
+  "description": "A walking volcano from the bottom of the equation. It has been waiting a very long time.",
+  "sheet": {
+   "frameWidth": 128,
+   "frameHeight": 87,
+   "scale": 3.6,
+   "cropTop": 0,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/lava_golem/Idle.png",
+     "frames": 10
+    },
+    "Attack": {
+     "src": "assets/enemies/lava_golem/Attack.png",
+     "frames": 16,
+     "frameWidth": 260
+    },
+    "Hurt": {
+     "src": "assets/enemies/lava_golem/Hurt.png",
+     "frames": 4
+    },
+    "Dead": {
+     "src": "assets/enemies/lava_golem/Dead.png",
+     "frames": 8
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "cave",
+  "intro": "THE LAVA GOLEM RISES FROM THE MOLTEN CORE... EVERYTHING BURNS.",
+  "introSeconds": 5,
+  "ability": {
+   "id": "burnAttack",
+   "name": "Molten Touch",
+   "amount": 5,
+   "text": "Every attack that doesn't miss gives you 5 Burn. Burn deals damage equal to its stacks each turn (Armor absorbs it), then fades by 1."
+  }
+ },
+ {
+  "id": "vegeta",
+  "name": "Vegeta",
+  "tier": "boss",
+  "level": 3,
+  "hp": 190,
+  "damage": 11,
+  "gold": [
+   140,
+   190
+  ],
+  "missChance": 0.08,
+  "emoji": "🥋",
+  "description": "Prince of a proud warrior race. He is not impressed by your math.",
+  "sheet": {
+   "frameWidth": 310,
+   "frameHeight": 301,
+   "scale": 1,
+   "cropTop": 0,
+   "fps": 10,
+   "flip": true,
+   "animations": {
+    "Idle": {
+     "src": "assets/enemies/vegeta/Idle.png",
+     "frames": 6
+    },
+    "Attack1": {
+     "src": "assets/enemies/vegeta/Attack1.png",
+     "frames": 6
+    },
+    "Attack2": {
+     "src": "assets/enemies/vegeta/Attack2.png",
+     "frames": 6
+    },
+    "Attack3": {
+     "src": "assets/enemies/vegeta/Attack3.png",
+     "frames": 6
+    },
+    "Attack4": {
+     "src": "assets/enemies/vegeta/Attack4.png",
+     "frames": 4
+    },
+    "Hurt": {
+     "src": "assets/enemies/vegeta/Hurt.png",
+     "frames": 4
+    },
+    "Dead": {
+     "src": "assets/enemies/vegeta/Dead.png",
+     "frames": 6
+    }
+   },
+   "states": {
+    "idle": [
+     "Idle"
+    ],
+    "attack": [
+     "Attack1",
+     "Attack2",
+     "Attack3",
+     "Attack4"
+    ],
+    "hurt": [
+     "Hurt"
+    ],
+    "dead": [
+     "Dead"
+    ]
+   }
+  },
+  "habitat": "crystal",
+  "intro": "THE PRINCE OF ALL SAIYANS BLOCKS YOUR PATH... YOUR POWER LEVEL IS INSUFFICIENT.",
+  "introSeconds": 5,
+  "ability": {
+   "id": "orbBlind",
+   "name": "Ki Orb",
+   "every": 2,
+   "text": "Every other turn he hurls a Ki orb that covers half of your math problem until you answer."
+  }
+ }
+]

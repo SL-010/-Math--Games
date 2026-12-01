@@ -13,14 +13,14 @@ const GAMES = [
     title: 'Slope Siege',
     blurb: 'Aim the crossbow with linear equations and stop the tanks before they reach your base.',
     url: 'games/slope-siege/',
-    ready: false,
+    ready: true,
     color: '#2f7d5b'
   },
   {
     title: 'MathTrekRPG',
     blurb: 'A turn-based roguelike where solving math problems powers your spells.',
     url: 'games/mathtrekrpg/',
-    ready: false,
+    ready: true,
     color: '#5b4bb5'
   },
   {

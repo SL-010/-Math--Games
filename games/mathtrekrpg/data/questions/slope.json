@@ -1,0 +1,1074 @@
+{
+ "topic": "slope",
+ "title": "Slope of a Line",
+ "emoji": "📈",
+ "questions": [
+  {
+   "id": "slope-01",
+   "topic": "slope-intercept",
+   "difficulty": 1,
+   "prompt": "Slope of:\ny = 7x + 2",
+   "answer": 7,
+   "suffix": ""
+  },
+  {
+   "id": "slope-02",
+   "topic": "slope-intercept",
+   "difficulty": 1,
+   "prompt": "Slope of:\ny = 3x + 7",
+   "answer": 3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-03",
+   "topic": "slope-intercept",
+   "difficulty": 1,
+   "prompt": "Slope of:\ny = 5x + 2",
+   "answer": 5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-04",
+   "topic": "slope-intercept",
+   "difficulty": 1,
+   "prompt": "Slope of:\ny = 2x + 3",
+   "answer": 2,
+   "suffix": ""
+  },
+  {
+   "id": "slope-05",
+   "topic": "slope-intercept",
+   "difficulty": 1,
+   "prompt": "Slope of:\ny = 6x - 5",
+   "answer": 6,
+   "suffix": ""
+  },
+  {
+   "id": "slope-06",
+   "topic": "slope-intercept",
+   "difficulty": 1,
+   "prompt": "Slope of:\ny = 4x - 5",
+   "answer": 4,
+   "suffix": ""
+  },
+  {
+   "id": "slope-07",
+   "topic": "slope-intercept",
+   "difficulty": 1,
+   "prompt": "Slope of:\ny = 9x + 3",
+   "answer": 9,
+   "suffix": ""
+  },
+  {
+   "id": "slope-08",
+   "topic": "slope-intercept",
+   "difficulty": 1,
+   "prompt": "Slope of:\ny = 8x + 8",
+   "answer": 8,
+   "suffix": ""
+  },
+  {
+   "id": "slope-09",
+   "topic": "slope-intercept",
+   "difficulty": 1,
+   "prompt": "Slope of:\ny = 3x",
+   "answer": 3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-10",
+   "topic": "slope-intercept",
+   "difficulty": 1,
+   "prompt": "Slope of:\ny = 6x",
+   "answer": 6,
+   "suffix": ""
+  },
+  {
+   "id": "slope-11",
+   "topic": "slope-intercept",
+   "difficulty": 1,
+   "prompt": "Slope of:\ny = 5x",
+   "answer": 5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-12",
+   "topic": "slope-intercept",
+   "difficulty": 1,
+   "prompt": "Slope of:\ny = 2x",
+   "answer": 2,
+   "suffix": ""
+  },
+  {
+   "id": "slope-13",
+   "topic": "slope-intercept",
+   "difficulty": 1,
+   "prompt": "Slope of:\ny = x + 4",
+   "answer": 1,
+   "suffix": ""
+  },
+  {
+   "id": "slope-14",
+   "topic": "slope-intercept",
+   "difficulty": 1,
+   "prompt": "Slope of:\ny = x - 6",
+   "answer": 1,
+   "suffix": ""
+  },
+  {
+   "id": "slope-15",
+   "topic": "negative slope",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = -8x + 4",
+   "answer": -8,
+   "suffix": ""
+  },
+  {
+   "id": "slope-16",
+   "topic": "negative slope",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = -2x + 1",
+   "answer": -2,
+   "suffix": ""
+  },
+  {
+   "id": "slope-17",
+   "topic": "negative slope",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = -4x + 9",
+   "answer": -4,
+   "suffix": ""
+  },
+  {
+   "id": "slope-18",
+   "topic": "negative slope",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = -5x + 3",
+   "answer": -5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-19",
+   "topic": "negative slope",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = -9x + 5",
+   "answer": -9,
+   "suffix": ""
+  },
+  {
+   "id": "slope-20",
+   "topic": "negative slope",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = -7x + 7",
+   "answer": -7,
+   "suffix": ""
+  },
+  {
+   "id": "slope-21",
+   "topic": "negative slope",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = -3x + 3",
+   "answer": -3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-22",
+   "topic": "negative slope",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = -6x + 9",
+   "answer": -6,
+   "suffix": ""
+  },
+  {
+   "id": "slope-23",
+   "topic": "negative slope",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = -x + 5",
+   "answer": -1,
+   "suffix": ""
+  },
+  {
+   "id": "slope-24",
+   "topic": "negative slope",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = -x - 2",
+   "answer": -1,
+   "suffix": ""
+  },
+  {
+   "id": "slope-25",
+   "topic": "negative slope",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = -7x",
+   "answer": -7,
+   "suffix": ""
+  },
+  {
+   "id": "slope-26",
+   "topic": "intercept first",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = 2 + 3x",
+   "answer": 3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-27",
+   "topic": "intercept first",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = 5 + 5x",
+   "answer": 5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-28",
+   "topic": "intercept first",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = 9 - 2x",
+   "answer": -2,
+   "suffix": ""
+  },
+  {
+   "id": "slope-29",
+   "topic": "intercept first",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = 3 - 4x",
+   "answer": -4,
+   "suffix": ""
+  },
+  {
+   "id": "slope-30",
+   "topic": "intercept first",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = 2 + 6x",
+   "answer": 6,
+   "suffix": ""
+  },
+  {
+   "id": "slope-31",
+   "topic": "intercept first",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = 4 - 6x",
+   "answer": -6,
+   "suffix": ""
+  },
+  {
+   "id": "slope-32",
+   "topic": "intercept first",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = 6 + 8x",
+   "answer": 8,
+   "suffix": ""
+  },
+  {
+   "id": "slope-33",
+   "topic": "intercept first",
+   "difficulty": 2,
+   "prompt": "Slope of:\ny = 2 - 3x",
+   "answer": -3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-34",
+   "topic": "standard form",
+   "difficulty": 3,
+   "prompt": "Slope of:\n-3x + y = 4",
+   "answer": 3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-35",
+   "topic": "standard form",
+   "difficulty": 3,
+   "prompt": "Slope of:\n8x + 2y = 3",
+   "answer": -4,
+   "suffix": ""
+  },
+  {
+   "id": "slope-36",
+   "topic": "standard form",
+   "difficulty": 3,
+   "prompt": "Slope of:\n3x + y = 8",
+   "answer": -3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-37",
+   "topic": "standard form",
+   "difficulty": 3,
+   "prompt": "Slope of:\n-5x + y = 17",
+   "answer": 5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-38",
+   "topic": "standard form",
+   "difficulty": 3,
+   "prompt": "Slope of:\n2x + y = 15",
+   "answer": -2,
+   "suffix": ""
+  },
+  {
+   "id": "slope-39",
+   "topic": "standard form",
+   "difficulty": 3,
+   "prompt": "Slope of:\n18x + 3y = 12",
+   "answer": -6,
+   "suffix": ""
+  },
+  {
+   "id": "slope-40",
+   "topic": "standard form",
+   "difficulty": 3,
+   "prompt": "Slope of:\n5x + y = 16",
+   "answer": -5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-41",
+   "topic": "standard form",
+   "difficulty": 3,
+   "prompt": "Slope of:\n-2x + y = 16",
+   "answer": 2,
+   "suffix": ""
+  },
+  {
+   "id": "slope-42",
+   "topic": "standard form",
+   "difficulty": 3,
+   "prompt": "Slope of:\n32x + 4y = 13",
+   "answer": -8,
+   "suffix": ""
+  },
+  {
+   "id": "slope-43",
+   "topic": "standard form",
+   "difficulty": 3,
+   "prompt": "Slope of:\n4x - y = 6",
+   "answer": 4,
+   "suffix": ""
+  },
+  {
+   "id": "slope-44",
+   "topic": "standard form",
+   "difficulty": 3,
+   "prompt": "Slope of:\n7x - y = 5",
+   "answer": 7,
+   "suffix": ""
+  },
+  {
+   "id": "slope-45",
+   "topic": "standard form",
+   "difficulty": 3,
+   "prompt": "Slope of:\n-3x - y = 14",
+   "answer": -3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-46",
+   "topic": "standard form",
+   "difficulty": 3,
+   "prompt": "Slope of:\n6x - y = 4",
+   "answer": 6,
+   "suffix": ""
+  },
+  {
+   "id": "slope-47",
+   "topic": "standard form",
+   "difficulty": 3,
+   "prompt": "Slope of:\n-5x - y = 13",
+   "answer": -5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-48",
+   "topic": "standard form",
+   "difficulty": 3,
+   "prompt": "Slope of:\n9x - y = 14",
+   "answer": 9,
+   "suffix": ""
+  },
+  {
+   "id": "slope-49",
+   "topic": "rearranged",
+   "difficulty": 3,
+   "prompt": "Slope of:\n2y = 4x + 4",
+   "answer": 2,
+   "suffix": ""
+  },
+  {
+   "id": "slope-50",
+   "topic": "rearranged",
+   "difficulty": 3,
+   "prompt": "Slope of:\n6y = 18x + 30",
+   "answer": 3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-51",
+   "topic": "rearranged",
+   "difficulty": 3,
+   "prompt": "Slope of:\n6y = 24x + 48",
+   "answer": 4,
+   "suffix": ""
+  },
+  {
+   "id": "slope-52",
+   "topic": "rearranged",
+   "difficulty": 3,
+   "prompt": "Slope of:\n4y = 20x + 32",
+   "answer": 5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-53",
+   "topic": "rearranged",
+   "difficulty": 3,
+   "prompt": "Slope of:\n4y = -8x + 8",
+   "answer": -2,
+   "suffix": ""
+  },
+  {
+   "id": "slope-54",
+   "topic": "rearranged",
+   "difficulty": 3,
+   "prompt": "Slope of:\n2y = -6x + 18",
+   "answer": -3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-55",
+   "topic": "point-slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny - 3 = 4(x - 1)",
+   "answer": 4,
+   "suffix": ""
+  },
+  {
+   "id": "slope-56",
+   "topic": "point-slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny - 5 = -3(x - 2)",
+   "answer": -3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-57",
+   "topic": "point-slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny - 2 = 5(x + 1)",
+   "answer": 5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-58",
+   "topic": "point-slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny + 3 = 2(x - 4)",
+   "answer": 2,
+   "suffix": ""
+  },
+  {
+   "id": "slope-59",
+   "topic": "point-slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny - 1 = -6(x - 3)",
+   "answer": -6,
+   "suffix": ""
+  },
+  {
+   "id": "slope-60",
+   "topic": "point-slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny + 5 = 7(x + 2)",
+   "answer": 7,
+   "suffix": ""
+  },
+  {
+   "id": "slope-61",
+   "topic": "horizontal line",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = 7",
+   "answer": 0,
+   "suffix": ""
+  },
+  {
+   "id": "slope-62",
+   "topic": "horizontal line",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = -4",
+   "answer": 0,
+   "suffix": ""
+  },
+  {
+   "id": "slope-63",
+   "topic": "horizontal line",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = 3",
+   "answer": 0,
+   "suffix": ""
+  },
+  {
+   "id": "slope-64",
+   "topic": "horizontal line",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = -9",
+   "answer": 0,
+   "suffix": ""
+  },
+  {
+   "id": "slope-65",
+   "topic": "fractional slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = (1/2)x + 4",
+   "answer": 0.5,
+   "suffix": "",
+   "accepted": [
+    "1/2"
+   ],
+   "display": "1/2"
+  },
+  {
+   "id": "slope-66",
+   "topic": "fractional slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = (3/4)x + 2",
+   "answer": 0.75,
+   "suffix": "",
+   "accepted": [
+    "3/4"
+   ],
+   "display": "3/4"
+  },
+  {
+   "id": "slope-67",
+   "topic": "fractional slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = (2/3)x + 3",
+   "answer": 0.6666666666666666,
+   "suffix": "",
+   "accepted": [
+    "2/3",
+    "0.67",
+    "0.667",
+    "0.6667"
+   ],
+   "display": "2/3"
+  },
+  {
+   "id": "slope-68",
+   "topic": "fractional slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = (-1/2)x + 2",
+   "answer": -0.5,
+   "suffix": "",
+   "accepted": [
+    "-1/2"
+   ],
+   "display": "-1/2"
+  },
+  {
+   "id": "slope-69",
+   "topic": "fractional slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = (-3/5)x + 4",
+   "answer": -0.6,
+   "suffix": "",
+   "accepted": [
+    "-3/5"
+   ],
+   "display": "-3/5"
+  },
+  {
+   "id": "slope-70",
+   "topic": "fractional slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = (1/3)x + 4",
+   "answer": 0.3333333333333333,
+   "suffix": "",
+   "accepted": [
+    "1/3",
+    "0.33",
+    "0.333",
+    "0.3333"
+   ],
+   "display": "1/3"
+  },
+  {
+   "id": "slope-71",
+   "topic": "fractional slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = (-2/5)x + 1",
+   "answer": -0.4,
+   "suffix": "",
+   "accepted": [
+    "-2/5"
+   ],
+   "display": "-2/5"
+  },
+  {
+   "id": "slope-72",
+   "topic": "fractional slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = (5/2)x - 3",
+   "answer": 2.5,
+   "suffix": "",
+   "accepted": [
+    "5/2"
+   ],
+   "display": "5/2"
+  },
+  {
+   "id": "slope-73",
+   "topic": "decimal slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = 2.5x + 2",
+   "answer": 2.5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-74",
+   "topic": "decimal slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = -1.5x + 4",
+   "answer": -1.5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-75",
+   "topic": "decimal slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = 0.5x + 4",
+   "answer": 0.5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-76",
+   "topic": "decimal slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = -0.5x + 4",
+   "answer": -0.5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-77",
+   "topic": "decimal slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = 3.5x + 5",
+   "answer": 3.5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-78",
+   "topic": "decimal slope",
+   "difficulty": 3,
+   "prompt": "Slope of:\ny = 1.5x + 5",
+   "answer": 1.5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-79",
+   "topic": "two points",
+   "difficulty": 1,
+   "prompt": "Slope between\n(2, 3) and (6, 11)",
+   "answer": 2,
+   "suffix": ""
+  },
+  {
+   "id": "slope-80",
+   "topic": "two points",
+   "difficulty": 2,
+   "prompt": "Slope between\n(3, 2) and (5, -4)",
+   "answer": -3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-81",
+   "topic": "two points",
+   "difficulty": 2,
+   "prompt": "Slope between\n(3, -5) and (2, -1)",
+   "answer": -4,
+   "suffix": ""
+  },
+  {
+   "id": "slope-82",
+   "topic": "two points",
+   "difficulty": 1,
+   "prompt": "Slope between\n(4, 1) and (5, 4)",
+   "answer": 3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-83",
+   "topic": "two points",
+   "difficulty": 1,
+   "prompt": "Slope between\n(4, -5) and (6, 5)",
+   "answer": 5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-84",
+   "topic": "two points",
+   "difficulty": 2,
+   "prompt": "Slope between\n(-5, -2) and (-4, -7)",
+   "answer": -5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-85",
+   "topic": "two points",
+   "difficulty": 1,
+   "prompt": "Slope between\n(3, 4) and (2, 0)",
+   "answer": 4,
+   "suffix": ""
+  },
+  {
+   "id": "slope-86",
+   "topic": "two points",
+   "difficulty": 2,
+   "prompt": "Slope between\n(7, -7) and (5, -1)",
+   "answer": -3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-87",
+   "topic": "two points",
+   "difficulty": 1,
+   "prompt": "Slope between\n(3, 10) and (2, 5)",
+   "answer": 5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-88",
+   "topic": "two points",
+   "difficulty": 1,
+   "prompt": "Slope between\n(-1, 0) and (0, 3)",
+   "answer": 3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-89",
+   "topic": "two points",
+   "difficulty": 1,
+   "prompt": "Slope between\n(-5, -4) and (-2, 5)",
+   "answer": 3,
+   "suffix": ""
+  },
+  {
+   "id": "slope-90",
+   "topic": "two points",
+   "difficulty": 2,
+   "prompt": "Slope between\n(0, -21) and (-4, -1)",
+   "answer": -5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-91",
+   "topic": "two points",
+   "difficulty": 2,
+   "prompt": "Slope between\n(-2, -2) and (-1, -8)",
+   "answer": -6,
+   "suffix": ""
+  },
+  {
+   "id": "slope-92",
+   "topic": "two points",
+   "difficulty": 2,
+   "prompt": "Slope between\n(5, -23) and (1, 1)",
+   "answer": -6,
+   "suffix": ""
+  },
+  {
+   "id": "slope-93",
+   "topic": "two points",
+   "difficulty": 1,
+   "prompt": "Slope between\n(7, 7) and (5, -1)",
+   "answer": 4,
+   "suffix": ""
+  },
+  {
+   "id": "slope-94",
+   "topic": "two points",
+   "difficulty": 2,
+   "prompt": "Slope between\n(-5, 1) and (-2, -5)",
+   "answer": -2,
+   "suffix": ""
+  },
+  {
+   "id": "slope-95",
+   "topic": "two points",
+   "difficulty": 2,
+   "prompt": "Slope between\n(0, -14) and (-2, -4)",
+   "answer": -5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-96",
+   "topic": "two points",
+   "difficulty": 1,
+   "prompt": "Slope between\n(-3, 5) and (1, 13)",
+   "answer": 2,
+   "suffix": ""
+  },
+  {
+   "id": "slope-97",
+   "topic": "two points",
+   "difficulty": 1,
+   "prompt": "Slope between\n(-3, 1) and (-1, 5)",
+   "answer": 2,
+   "suffix": ""
+  },
+  {
+   "id": "slope-98",
+   "topic": "two points",
+   "difficulty": 2,
+   "prompt": "Slope between\n(5, -22) and (1, -2)",
+   "answer": -5,
+   "suffix": ""
+  },
+  {
+   "id": "slope-99",
+   "topic": "two points",
+   "difficulty": 1,
+   "prompt": "Slope between\n(-2, 10) and (-5, -2)",
+   "answer": 4,
+   "suffix": ""
+  },
+  {
+   "id": "slope-100",
+   "topic": "two points",
+   "difficulty": 1,
+   "prompt": "Slope between\n(-4, 1) and (-5, -3)",
+   "answer": 4,
+   "suffix": ""
+  },
+  {
+   "id": "slope-101",
+   "topic": "two points",
+   "difficulty": 2,
+   "prompt": "Slope between\n(-5, 4) and (-1, 4)",
+   "answer": 0,
+   "suffix": ""
+  },
+  {
+   "id": "slope-102",
+   "topic": "two points",
+   "difficulty": 2,
+   "prompt": "Slope between\n(1, -4) and (-1, -4)",
+   "answer": 0,
+   "suffix": ""
+  },
+  {
+   "id": "slope-103",
+   "topic": "two points",
+   "difficulty": 2,
+   "prompt": "Slope between\n(4, 5) and (-2, 5)",
+   "answer": 0,
+   "suffix": ""
+  },
+  {
+   "id": "slope-104",
+   "topic": "two points",
+   "difficulty": 2,
+   "prompt": "Slope between\n(4, 0) and (0, 0)",
+   "answer": 0,
+   "suffix": ""
+  },
+  {
+   "id": "slope-105",
+   "topic": "two points",
+   "difficulty": 2,
+   "prompt": "Slope between\n(-3, 2) and (4, 2)",
+   "answer": 0,
+   "suffix": ""
+  },
+  {
+   "id": "slope-106",
+   "topic": "two points",
+   "difficulty": 3,
+   "prompt": "Slope between\n(-3, -3) and (-3, 1)",
+   "answer": "undefined",
+   "suffix": "",
+   "accepted": [
+    "undef",
+    "dne",
+    "none",
+    "no slope"
+   ],
+   "display": "undefined"
+  },
+  {
+   "id": "slope-107",
+   "topic": "two points",
+   "difficulty": 3,
+   "prompt": "Slope between\n(4, -2) and (4, -1)",
+   "answer": "undefined",
+   "suffix": "",
+   "accepted": [
+    "undef",
+    "dne",
+    "none",
+    "no slope"
+   ],
+   "display": "undefined"
+  },
+  {
+   "id": "slope-108",
+   "topic": "two points",
+   "difficulty": 3,
+   "prompt": "Slope between\n(5, -2) and (5, -3)",
+   "answer": "undefined",
+   "suffix": "",
+   "accepted": [
+    "undef",
+    "dne",
+    "none",
+    "no slope"
+   ],
+   "display": "undefined"
+  },
+  {
+   "id": "slope-109",
+   "topic": "two points",
+   "difficulty": 3,
+   "prompt": "Slope between\n(-2, 5) and (0, 6)",
+   "answer": 0.5,
+   "suffix": "",
+   "accepted": [
+    "1/2"
+   ],
+   "display": "1/2"
+  },
+  {
+   "id": "slope-110",
+   "topic": "two points",
+   "difficulty": 3,
+   "prompt": "Slope between\n(4, 7) and (2, 4)",
+   "answer": 1.5,
+   "suffix": "",
+   "accepted": [
+    "3/2"
+   ],
+   "display": "3/2"
+  },
+  {
+   "id": "slope-111",
+   "topic": "two points",
+   "difficulty": 3,
+   "prompt": "Slope between\n(-3, -5) and (-5, -4)",
+   "answer": -0.5,
+   "suffix": "",
+   "accepted": [
+    "-1/2"
+   ],
+   "display": "-1/2"
+  },
+  {
+   "id": "slope-112",
+   "topic": "two points",
+   "difficulty": 3,
+   "prompt": "Slope between\n(6, 1) and (3, -1)",
+   "answer": 0.6666666666666666,
+   "suffix": "",
+   "accepted": [
+    "2/3"
+   ],
+   "display": "2/3"
+  },
+  {
+   "id": "slope-113",
+   "topic": "two points",
+   "difficulty": 3,
+   "prompt": "Slope between\n(5, -4) and (1, -1)",
+   "answer": -0.75,
+   "suffix": "",
+   "accepted": [
+    "-3/4"
+   ],
+   "display": "-3/4"
+  },
+  {
+   "id": "slope-114",
+   "topic": "two points",
+   "difficulty": 3,
+   "prompt": "Slope between\n(6, 7) and (4, 2)",
+   "answer": 2.5,
+   "suffix": "",
+   "accepted": [
+    "5/2"
+   ],
+   "display": "5/2"
+  },
+  {
+   "id": "slope-115",
+   "topic": "two points",
+   "difficulty": 3,
+   "prompt": "Slope between\n(0, -3) and (-3, -4)",
+   "answer": 0.3333333333333333,
+   "suffix": "",
+   "accepted": [
+    "1/3"
+   ],
+   "display": "1/3"
+  },
+  {
+   "id": "slope-116",
+   "topic": "two points",
+   "difficulty": 3,
+   "prompt": "Slope between\n(2, 3) and (7, 1)",
+   "answer": -0.4,
+   "suffix": "",
+   "accepted": [
+    "-2/5"
+   ],
+   "display": "-2/5"
+  },
+  {
+   "id": "slope-117",
+   "topic": "two points",
+   "difficulty": 3,
+   "prompt": "Slope between\n(9, 7) and (4, 4)",
+   "answer": 0.6,
+   "suffix": "",
+   "accepted": [
+    "3/5"
+   ],
+   "display": "3/5"
+  },
+  {
+   "id": "slope-118",
+   "topic": "two points",
+   "difficulty": 3,
+   "prompt": "Slope between\n(-2, -2) and (1, 2)",
+   "answer": 1.3333333333333333,
+   "suffix": "",
+   "accepted": [
+    "4/3"
+   ],
+   "display": "4/3"
+  },
+  {
+   "id": "slope-119",
+   "topic": "two points",
+   "difficulty": 3,
+   "prompt": "Slope between\n(-1, -6) and (-4, -1)",
+   "answer": -1.6666666666666667,
+   "suffix": "",
+   "accepted": [
+    "-5/3"
+   ],
+   "display": "-5/3"
+  },
+  {
+   "id": "slope-120",
+   "topic": "two points",
+   "difficulty": 3,
+   "prompt": "Slope between\n(2, -2) and (-2, -5)",
+   "answer": 0.75,
+   "suffix": "",
+   "accepted": [
+    "3/4"
+   ],
+   "display": "3/4"
+  }
+ ]
+}

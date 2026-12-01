@@ -1,0 +1,55 @@
+[
+ {
+  "id": "fireball",
+  "name": "Fireball",
+  "cost": 2,
+  "damage": 8,
+  "description": "A blast of flame.",
+  "element": "fire",
+  "effect": {
+   "src": "assets/effects/fire_slash.png",
+   "frames": 12,
+   "frameWidth": 457,
+   "frameHeight": 376,
+   "fps": 20,
+   "scale": 1
+  }
+ },
+ {
+  "id": "icebolt",
+  "name": "Ice Bolt",
+  "cost": 3,
+  "damage": 10,
+  "enemyAttackReduction": 3,
+  "description": "Applies 3 Weaken: the enemy's next attack deals 3 less.",
+  "element": "ice",
+  "effect": {
+   "src": "assets/effects/water_slash.png",
+   "frames": 12,
+   "frameWidth": 451,
+   "frameHeight": 398,
+   "fps": 20,
+   "scale": 1
+  }
+ },
+ {
+  "id": "arcaneblast",
+  "name": "Arcane Blast",
+  "cost": 5,
+  "damage": 20,
+  "description": "Raw arcane power. Applies 1 Poison.",
+  "element": "arcane",
+  "effect": {
+   "src": "assets/effects/poison_slash.png",
+   "frames": 24,
+   "frameWidth": 564,
+   "frameHeight": 368,
+   "fps": 24,
+   "scale": 1
+  },
+  "inflict": {
+   "status": "poison",
+   "amount": 1
+  }
+ }
+]

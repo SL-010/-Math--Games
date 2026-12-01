@@ -1,0 +1,724 @@
+{
+ "relics": [
+  {
+   "id": "hook",
+   "name": "Pickpocket's Hook",
+   "icon": "assets/relics/8.png",
+   "desc": "Whenever an enemy's attack misses you, gain 35 gold.",
+   "stats": {
+    "missGold": 35
+   }
+  },
+  {
+   "id": "vault",
+   "name": "Golden Vault",
+   "icon": "assets/relics/5.png",
+   "desc": "Gain 1.5× gold from fights, chests and events.",
+   "stats": {
+    "goldPercent": 50
+   }
+  },
+  {
+   "id": "ember",
+   "name": "Ember Core",
+   "icon": "assets/relics/12.png",
+   "desc": "Fire spells cost 1 less energy.",
+   "stats": {
+    "elemCost_fire": 1
+   }
+  },
+  {
+   "id": "void",
+   "name": "Void Core",
+   "icon": "assets/relics/11.png",
+   "desc": "Arcane spells cost 1 less energy.",
+   "stats": {
+    "elemCost_arcane": 1
+   }
+  },
+  {
+   "id": "frost",
+   "name": "Frost Core",
+   "icon": "assets/relics/13.png",
+   "desc": "Ice spells cost 1 less energy.",
+   "stats": {
+    "elemCost_ice": 1
+   }
+  },
+  {
+   "id": "medic",
+   "name": "Medic Case",
+   "icon": "assets/relics/1.png",
+   "desc": "Potions heal +5 and cost 1 less energy to drink.",
+   "stats": {
+    "potionHealing": 5,
+    "potionEnergyDiscount": 1
+   }
+  },
+  {
+   "id": "cryo",
+   "name": "Cryo Case",
+   "icon": "assets/relics/2.png",
+   "desc": "Ice Bolt applies 3 more Weaken.",
+   "stats": {
+    "weakenBonus": 3
+   }
+  },
+  {
+   "id": "battery",
+   "name": "Kinetic Battery",
+   "icon": "assets/relics/3.png",
+   "desc": "Start every combat with +2 energy.",
+   "stats": {
+    "startEnergy": 2
+   }
+  },
+  {
+   "id": "crate",
+   "name": "Reinforced Crate",
+   "icon": "assets/relics/4.png",
+   "desc": "+10 max HP, and enemies are 15% more likely to miss you.",
+   "stats": {
+    "maxHp": 10,
+    "dodgeChance": 15
+   }
+  },
+  {
+   "id": "briefcase",
+   "name": "Gambler's Briefcase",
+   "icon": "assets/relics/6.png",
+   "desc": "Correct answers have a 25% chance to give double energy.",
+   "stats": {
+    "doubleEnergyChance": 25
+   }
+  },
+  {
+   "id": "pack",
+   "name": "Scholar's Pack",
+   "icon": "assets/relics/7.png",
+   "desc": "+1 energy for every correct answer.",
+   "stats": {
+    "energyPerCorrect": 1
+   }
+  },
+  {
+   "id": "reactor",
+   "name": "Radiant Reactor",
+   "icon": "assets/relics/9.png",
+   "desc": "Each spell you cast in a fight makes your later spells deal +1 damage (stacks).",
+   "stats": {
+    "spellRamp": 1
+   }
+  },
+  {
+   "id": "vial",
+   "name": "Toxic Vial",
+   "icon": "assets/relics/10.png",
+   "desc": "Casting a spell adds 1 poison to the enemy. At the end of every turn poison deals damage equal to its stacks.",
+   "stats": {
+    "poison": 1
+   }
+  },
+  {
+   "id": "skull",
+   "name": "Executioner's Skull",
+   "icon": "assets/relics/14.png",
+   "desc": "Spells deal +6 damage to enemies at or below 40% health.",
+   "stats": {
+    "finisher": 6
+   }
+  },
+  {
+   "id": "geode",
+   "name": "Mossy Geode",
+   "icon": "assets/relics/15.png",
+   "desc": "Ending your turn holding 4+ energy gives +2 energy.",
+   "stats": {
+    "overflowEnergy": 2
+   }
+  },
+  {
+   "id": "prism",
+   "name": "Prism Ore",
+   "icon": "assets/relics/16.png",
+   "desc": "Casting a different element than your last spell deals +3 damage.",
+   "stats": {
+    "chainDamage": 3
+   }
+  },
+  {
+   "id": "storm",
+   "name": "Stormstone",
+   "icon": "assets/relics/17.png",
+   "desc": "Each correct answer in a row after the first gives +1 energy (max 3 stacks).",
+   "stats": {
+    "streakEnergy": 1
+   }
+  },
+  {
+   "id": "magma",
+   "name": "Magma Ore",
+   "icon": "assets/relics/18.png",
+   "desc": "Fire spells deal +3 damage.",
+   "stats": {
+    "elemDamage_fire": 3
+   }
+  },
+  {
+   "id": "nugget",
+   "name": "Fool's Gold",
+   "icon": "assets/relics/19.png",
+   "desc": "Gain 10 extra gold after every victory.",
+   "stats": {
+    "victoryGold": 10
+   }
+  },
+  {
+   "id": "amethyst",
+   "name": "Amethyst Shard",
+   "icon": "assets/relics/20.png",
+   "desc": "Arcane spells deal +4 damage.",
+   "stats": {
+    "elemDamage_arcane": 4
+   }
+  },
+  {
+   "id": "fang",
+   "name": "Venom Fang",
+   "icon": "assets/relics/21.png",
+   "desc": "Arcane spells add 1 Poison to the enemy.",
+   "stats": {},
+   "rules": [
+    {
+     "on": "spellCast",
+     "do": [
+      {
+       "act": "status",
+       "to": "enemy",
+       "status": "poison",
+       "amount": 1
+      }
+     ],
+     "if": [
+      [
+       "spell.element",
+       "=",
+       "arcane"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cindercharm",
+   "name": "Cinder Charm",
+   "icon": "assets/relics/22.png",
+   "desc": "Fire spells add 2 Burn to the enemy.",
+   "stats": {},
+   "rules": [
+    {
+     "on": "spellCast",
+     "do": [
+      {
+       "act": "status",
+       "to": "enemy",
+       "status": "burn",
+       "amount": 2
+      }
+     ],
+     "if": [
+      [
+       "spell.element",
+       "=",
+       "fire"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sigil",
+   "name": "Iron Sigil",
+   "icon": "assets/relics/23.png",
+   "desc": "Correct answers give 1 Armor.",
+   "stats": {},
+   "rules": [
+    {
+     "on": "answerCorrect",
+     "do": [
+      {
+       "act": "status",
+       "to": "player",
+       "status": "armor",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bell",
+   "name": "Resonance Bell",
+   "icon": "assets/relics/24.png",
+   "desc": "Casting the same element as your previous spell deals +4 damage.",
+   "stats": {},
+   "rules": [
+    {
+     "mod": "damage",
+     "amount": 4,
+     "if": [
+      [
+       "spell.element",
+       "=",
+       "$lastElement"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flask",
+   "name": "Catalyst Flask",
+   "icon": "assets/relics/25.png",
+   "desc": "Casting a spell while the enemy has both Poison and Burn deals 6 extra damage.",
+   "stats": {},
+   "rules": [
+    {
+     "on": "spellCast",
+     "do": [
+      {
+       "act": "damage",
+       "amount": 6
+      }
+     ],
+     "if": [
+      [
+       "enemy.poison",
+       ">=",
+       1
+      ],
+      [
+       "enemy.burn",
+       ">=",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coil",
+   "name": "Spark Coil",
+   "icon": "assets/relics/26.png",
+   "desc": "Casting a spell gives 1 Charge.",
+   "stats": {},
+   "rules": [
+    {
+     "on": "spellCast",
+     "do": [
+      {
+       "act": "status",
+       "to": "player",
+       "status": "charge",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brooch",
+   "name": "Bloodthorn Brooch",
+   "icon": "assets/relics/27.png",
+   "desc": "Taking damage gives 3 Charge.",
+   "stats": {},
+   "rules": [
+    {
+     "on": "damageTaken",
+     "do": [
+      {
+       "act": "status",
+       "to": "player",
+       "status": "charge",
+       "amount": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "siphon",
+   "name": "Ember Siphon",
+   "icon": "assets/relics/28.png",
+   "desc": "When Burn ticks, heal half its stacks (at least 1).",
+   "stats": {},
+   "rules": [
+    {
+     "on": "burnTick",
+     "do": [
+      {
+       "act": "heal",
+       "amount": {
+        "from": "amount",
+        "mult": 0.5,
+        "min": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crowbar",
+   "name": "Crowbar of Cracking",
+   "icon": "assets/relics/29.png",
+   "desc": "Spells deal +3 damage while the enemy is Weakened.",
+   "stats": {},
+   "rules": [
+    {
+     "mod": "damage",
+     "amount": 3,
+     "if": [
+      [
+       "enemy.weaken",
+       ">",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "barrel",
+   "name": "Biohazard Barrel",
+   "icon": "assets/relics/30.png",
+   "desc": "Whenever Poison ticks, apply 1 Weaken to the enemy.",
+   "stats": {},
+   "rules": [
+    {
+     "on": "poisonTick",
+     "do": [
+      {
+       "act": "status",
+       "to": "enemy",
+       "status": "weaken",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "magazine",
+   "name": "Cold-Round Magazine",
+   "icon": "assets/relics/31.png",
+   "desc": "Casting a spell applies 1 Weaken to the enemy.",
+   "stats": {},
+   "rules": [
+    {
+     "on": "spellCast",
+     "do": [
+      {
+       "act": "status",
+       "to": "enemy",
+       "status": "weaken",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rifle",
+   "name": "Suppression Rifle",
+   "icon": "assets/relics/32.png",
+   "desc": "When the enemy is Weakened, gain 1 Charge.",
+   "stats": {},
+   "rules": [
+    {
+     "on": "enemyWeakened",
+     "do": [
+      {
+       "act": "status",
+       "to": "player",
+       "status": "charge",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pistol",
+   "name": "Warning Shot Pistol",
+   "icon": "assets/relics/33.png",
+   "desc": "Correct answers apply 1 Weaken to the enemy.",
+   "stats": {},
+   "rules": [
+    {
+     "on": "answerCorrect",
+     "do": [
+      {
+       "act": "status",
+       "to": "enemy",
+       "status": "weaken",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jerrycan",
+   "name": "Coolant Jerrycan",
+   "icon": "assets/relics/34.png",
+   "desc": "Ice Bolt applies 2 more Weaken.",
+   "stats": {
+    "weakenBonus": 2
+   }
+  },
+  {
+   "id": "radio",
+   "name": "Jamming Radio",
+   "icon": "assets/relics/35.png",
+   "desc": "When the enemy is Weakened, gain 2 Armor.",
+   "stats": {},
+   "rules": [
+    {
+     "on": "enemyWeakened",
+     "do": [
+      {
+       "act": "status",
+       "to": "player",
+       "status": "armor",
+       "amount": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goggles",
+   "name": "Thermal Goggles",
+   "icon": "assets/relics/36.png",
+   "desc": "Spells deal +1 damage per Weaken on the enemy.",
+   "stats": {},
+   "rules": [
+    {
+     "mod": "damage",
+     "amount": {
+      "from": "enemy.weaken"
+     }
+    }
+   ]
+  },
+  {
+   "id": "knife",
+   "name": "Hamstring Knife",
+   "icon": "assets/relics/37.png",
+   "desc": "Ice spells apply 2 Weaken to the enemy.",
+   "stats": {},
+   "rules": [
+    {
+     "on": "spellCast",
+     "if": [
+      [
+       "spell.element",
+       "=",
+       "ice"
+      ]
+     ],
+     "do": [
+      {
+       "act": "status",
+       "to": "enemy",
+       "status": "weaken",
+       "amount": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spareclip",
+   "name": "Spare Clip",
+   "icon": "assets/relics/38.png",
+   "desc": "If you end your turn without gaining energy, gain 1 potion.",
+   "stats": {},
+   "rules": [
+    {
+     "on": "turnEnd",
+     "if": [
+      [
+       "turn.energyGained",
+       "=",
+       0
+      ]
+     ],
+     "do": [
+      {
+       "act": "potion",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pistols",
+   "name": "Dueling Pistols",
+   "icon": "assets/relics/39.png",
+   "desc": "Answer two math questions per turn instead of 1. The second one gives only 1 energy instead of 2.",
+   "stats": {
+    "extraAnswers": 1
+   }
+  }
+ ],
+ "combos": [
+  {
+   "ids": [
+    "ember",
+    "magma"
+   ],
+   "name": "Inferno",
+   "desc": "Fire spells deal +3 more damage.",
+   "stats": {
+    "elemDamage_fire": 3
+   }
+  },
+  {
+   "ids": [
+    "frost",
+    "cryo"
+   ],
+   "name": "Deep Freeze",
+   "desc": "Ice spells deal +4 damage and Ice Bolt applies 2 more Weaken.",
+   "stats": {
+    "elemDamage_ice": 4,
+    "weakenBonus": 2
+   }
+  },
+  {
+   "ids": [
+    "void",
+    "amethyst"
+   ],
+   "name": "Singularity",
+   "desc": "Arcane spells deal +5 more damage.",
+   "stats": {
+    "elemDamage_arcane": 5
+   }
+  },
+  {
+   "ids": [
+    "hook",
+    "crate"
+   ],
+   "name": "Bait and Switch",
+   "desc": "Missed attacks pay +25 more gold.",
+   "stats": {
+    "missGold": 25
+   }
+  },
+  {
+   "ids": [
+    "vault",
+    "nugget"
+   ],
+   "name": "Midas Touch",
+   "desc": "Victories pay +15 more gold (before the 1.5× bonus).",
+   "stats": {
+    "victoryGold": 15
+   }
+  },
+  {
+   "ids": [
+    "vial",
+    "skull"
+   ],
+   "name": "Plague Doctor",
+   "desc": "Spells add 1 more poison.",
+   "stats": {
+    "poison": 1
+   }
+  },
+  {
+   "ids": [
+    "reactor",
+    "battery"
+   ],
+   "name": "Meltdown",
+   "desc": "Your spell damage ramps +1 more per spell cast.",
+   "stats": {
+    "spellRamp": 1
+   }
+  },
+  {
+   "ids": [
+    "pack",
+    "storm"
+   ],
+   "name": "Honor Roll",
+   "desc": "+1 more energy per streak stack.",
+   "stats": {
+    "streakEnergy": 1
+   }
+  },
+  {
+   "ids": [
+    "geode",
+    "battery"
+   ],
+   "name": "Capacitor",
+   "desc": "Start combat with +1 energy and Reserve gives +1 more.",
+   "stats": {
+    "startEnergy": 1,
+    "overflowEnergy": 1
+   }
+  },
+  {
+   "ids": [
+    "briefcase",
+    "pack"
+   ],
+   "name": "Study Group",
+   "desc": "+15% more chance of double energy.",
+   "stats": {
+    "doubleEnergyChance": 15
+   }
+  },
+  {
+   "ids": [
+    "cryo",
+    "jerrycan"
+   ],
+   "name": "Cold Storage",
+   "desc": "Ice Bolt applies 2 more Weaken.",
+   "stats": {
+    "weakenBonus": 2
+   }
+  },
+  {
+   "ids": [
+    "magazine",
+    "goggles"
+   ],
+   "name": "Target Lock",
+   "desc": "Spells deal +2 more damage.",
+   "stats": {
+    "spellDamage": 2
+   }
+  },
+  {
+   "ids": [
+    "frost",
+    "knife"
+   ],
+   "name": "Cold Steel",
+   "desc": "Ice spells deal +3 more damage.",
+   "stats": {
+    "elemDamage_ice": 3
+   }
+  }
+ ]
+}

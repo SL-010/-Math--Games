@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<circle cx="52" cy="48" r="24" fill="#17a2a2" stroke="#111" stroke-width="4"/>
+<circle cx="148" cy="48" r="24" fill="#ff5a1f" stroke="#111" stroke-width="4"/>
+<rect x="45" y="40" width="55" height="72" fill="#ff5a1f"/><rect x="100" y="40" width="55" height="72" fill="#17a2a2"/>
+<rect x="60" y="112" width="40" height="80" fill="#17a2a2"/><rect x="100" y="112" width="40" height="80" fill="#ff5a1f"/>
+<rect x="45" y="40" width="110" height="72" fill="none" stroke="#111" stroke-width="4"/>
+<rect x="60" y="112" width="80" height="80" fill="none" stroke="#111" stroke-width="4"/>
+<g stroke="#fff" stroke-width="5"><line x1="68" y1="132" x2="132" y2="132"/><line x1="68" y1="150" x2="132" y2="150"/><line x1="68" y1="168" x2="132" y2="168"/></g>
+<circle cx="76" cy="66" r="11" fill="#111"/><circle cx="73" cy="63" r="3" fill="#fff"/>
+<rect x="114" y="54" width="22" height="22" fill="#111" transform="rotate(14 125 65)"/>
+<polygon points="100,78 84,100 116,100" fill="#ffd400" stroke="#111" stroke-width="4"/>
+<polyline points="68,104 80,96 92,104 104,96 116,104 128,96 140,104" fill="none" stroke="#111" stroke-width="4"/>
+<line x1="14" y1="30" x2="186" y2="178" stroke="#111" stroke-width="6"/>
+<text x="100" y="196" font-family="monospace" font-weight="bold" font-size="16" text-anchor="middle" fill="#111">(a+b)²</text>
+</svg>

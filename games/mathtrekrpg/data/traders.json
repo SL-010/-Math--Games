@@ -1,0 +1,195 @@
+{
+ "traders": [
+  {
+   "id": "marvin",
+   "role": "shop",
+   "name": "Marked-Up Marvin",
+   "quips": {
+    "greet": [
+     "Psst... welcome, traveler. Browse. Buy. Don't ask where it's from.",
+     "Ah, a customer. My favorite kind of number."
+    ],
+    "idle": [
+     "Prices are 100% negotiable. (They are not.)",
+     "Every item here is divisible by gold.",
+     "Care to see something... mathematical?",
+     "I don't mark things up. I add value."
+    ],
+    "buy": [
+     "Pleasure doing business!",
+     "A wise investment. For me.",
+     "That's +1 for your pack and +gold for mine."
+    ],
+    "sell": [
+     "I'll take that off your hands.",
+     "Hmm. A fair price. Fair for me."
+    ]
+   },
+   "sheet": {
+    "frameWidth": 69,
+    "frameHeight": 85,
+    "scale": 3,
+    "fps": 8,
+    "flip": true,
+    "animations": {
+     "Idle": {
+      "src": "assets/traders/marvin/Idle.png",
+      "frames": 6
+     },
+     "Idle_2": {
+      "src": "assets/traders/marvin/Idle_2.png",
+      "frames": 11
+     },
+     "Idle_3": {
+      "src": "assets/traders/marvin/Idle_3.png",
+      "frames": 7
+     },
+     "Dialogue": {
+      "src": "assets/traders/marvin/Dialogue.png",
+      "frames": 16
+     },
+     "Approval": {
+      "src": "assets/traders/marvin/Approval.png",
+      "frames": 8
+     }
+    },
+    "base": "Idle",
+    "fidgets": [
+     "Idle_2",
+     "Idle_3"
+    ],
+    "talk": [
+     "Dialogue"
+    ],
+    "happy": [
+     "Approval"
+    ]
+   }
+  },
+  {
+   "id": "hank",
+   "role": "shop",
+   "name": "Half-Off Hank",
+   "quips": {
+    "greet": [
+     "Welcome, friend! Everything's half off! ...of the price I doubled.",
+     "Fresh goods, straight off the ground!"
+    ],
+    "idle": [
+     "Don't mind the pebble. He's security.",
+     "Buy two, get zero free!",
+     "Is it a good deal? Let's call it a deal.",
+     "Careful, some of these bite."
+    ],
+    "buy": [
+     "Sold! You drive a hard bargain!",
+     "Thank you! Come again. I'm not going anywhere.",
+     "You have excellent taste in math!"
+    ],
+    "sell": [
+     "Ooh, shiny. I'll take it!",
+     "Great, now it's mine. Thanks!"
+    ]
+   },
+   "sheet": {
+    "frameWidth": 95,
+    "frameHeight": 55,
+    "scale": 2.8,
+    "fps": 8,
+    "flip": true,
+    "animations": {
+     "Idle": {
+      "src": "assets/traders/hank/Idle.png",
+      "frames": 14
+     },
+     "Idle_2": {
+      "src": "assets/traders/hank/Idle_2.png",
+      "frames": 10
+     },
+     "Idle_3": {
+      "src": "assets/traders/hank/Idle_3.png",
+      "frames": 10
+     },
+     "Dialogue": {
+      "src": "assets/traders/hank/Dialogue.png",
+      "frames": 4
+     },
+     "Approval": {
+      "src": "assets/traders/hank/Approval.png",
+      "frames": 8
+     }
+    },
+    "base": "Idle",
+    "fidgets": [
+     "Idle_2",
+     "Idle_3"
+    ],
+    "talk": [
+     "Dialogue"
+    ],
+    "happy": [
+     "Approval"
+    ]
+   }
+  },
+  {
+   "id": "penny",
+   "role": "event",
+   "name": "Penny the Peddler",
+   "quips": {
+    "greet": [
+     "Hey there, shopper!"
+    ],
+    "idle": [
+     "Got a minute? I've got goods."
+    ],
+    "buy": [
+     "Thanks!"
+    ],
+    "sell": [
+     "Deal!"
+    ]
+   },
+   "sheet": {
+    "frameWidth": 46,
+    "frameHeight": 81,
+    "scale": 3,
+    "fps": 8,
+    "flip": false,
+    "animations": {
+     "Idle": {
+      "src": "assets/traders/penny/Idle.png",
+      "frames": 6
+     },
+     "Idle_2": {
+      "src": "assets/traders/penny/Idle_2.png",
+      "frames": 6
+     },
+     "Idle_3": {
+      "src": "assets/traders/penny/Idle_3.png",
+      "frames": 15
+     },
+     "Dialogue": {
+      "src": "assets/traders/penny/Dialogue.png",
+      "frames": 6
+     },
+     "Approval": {
+      "src": "assets/traders/penny/Approval.png",
+      "frames": 6
+     }
+    },
+    "base": "Idle",
+    "fidgets": [
+     "Idle_2",
+     "Idle_3"
+    ],
+    "talk": [
+     "Dialogue"
+    ],
+    "happy": [
+     "Approval"
+    ]
+   }
+  }
+ ]
+}
