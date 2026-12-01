@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game shelf</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%B9%3C/text%3E%3C/svg%3E">
+<style>
+:root{--wall:#12303f;--board:#8c5b34;--board-dark:#5a3820;--plastic:#d7dcdf;--ink:#16222b;--text:#eaf1f4;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--text);font-family:"Gill Sans","Trebuchet MS",Verdana,sans-serif;line-height:1.5}
+header{max-width:1040px;margin:0 auto;padding:56px 24px 28px}
+h1{margin:0;font-size:clamp(36px,7vw,72px);line-height:1;font-weight:800;letter-spacing:-.02em}
+header p{margin:14px 0 0;max-width:46ch;font-size:clamp(16px,2vw,19px);color:#b9cdd6}
+main{max-width:1040px;margin:0 auto;padding:28px 12px 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));row-gap:40px}
+.slot{position:relative;padding:12px 12px 22px}
+.slot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--board);box-shadow:0 5px 0 var(--board-dark)}
+.cart{position:relative;display:block;background:var(--plastic);color:var(--ink);border-radius:10px 10px 4px 4px;padding:14px 14px 16px;text-decoration:none;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.cart::before{content:"";position:absolute;top:-8px;left:18px;right:18px;height:8px;background:var(--plastic);border-radius:6px 6px 0 0}
+.label{display:flex;align-items:flex-end;min-height:88px;padding:12px;border-radius:4px;background:var(--c);color:#fff;font-size:23px;line-height:1.1;font-weight:800}
+.blurb{margin:12px 0 12px;font-size:14px;line-height:1.45}
+.go{display:inline-block;padding:6px 14px;border-radius:4px;background:var(--ink);color:#fff;font-weight:700;font-size:14px}
+a.cart:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cart.off{opacity:.62;filter:saturate(.45)}
+.cart.off .go{background:transparent;color:#4a5a66;padding-left:0}
+@media (prefers-reduced-motion:no-preference){a.cart{transition:transform .12s}a.cart:hover{transform:translateY(-5px)}}
+footer{max-width:1040px;margin:0 auto;padding:0 24px 48px;color:#7f9aa6;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Game shelf</h1>
+  <p>Pick a cartridge to play. Everything runs in your browser.</p>
+</header>
+<main id="shelf"></main>
+<footer>Add a game by editing games.js.</footer>
+<script src="games.js"></script>
+<script>
+const shelf=document.getElementById('shelf');
+for(const g of GAMES){
+  const slot=document.createElement('div');slot.className='slot';
+  const live=g.ready&&g.url;
+  const cart=document.createElement(live?'a':'div');
+  cart.className='cart'+(live?'':' off');
+  cart.style.setProperty('--c',g.color);
+  if(live)cart.href=g.url;else cart.setAttribute('aria-disabled','true');
+  const label=document.createElement('div');label.className='label';label.textContent=g.title;
+  const blurb=document.createElement('p');blurb.className='blurb';blurb.textContent=g.blurb;
+  const go=document.createElement('span');go.className='go';go.textContent=live?'Play':'Coming soon';
+  cart.append(label,blurb,go);slot.append(cart);shelf.append(slot);
+}
+</script>
+</body>
+</html>
