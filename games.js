@@ -28,7 +28,7 @@ const GAMES = [
     blurb: 'Destroy your mortal enemies house by triangulating the epicenter of an earthquake!',
     url: 'games/seismographed/',
     ready: true,
-    color: '#5b4bb5'
+    color: '#2f7d5b'
   },  
   {
     title: 'Math Tycoon',
