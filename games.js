@@ -36,5 +36,12 @@ const GAMES = [
     url: 'games/mathtycoon/',
     ready: true,
     color: '#c98a1a'
+  },
+  {
+    title: 'Roulette Sim',
+    blurb: 'Simulated roulette table that shows expected value of bets.',
+    url: 'games/roulette-sim/',
+    ready: true,
+    color: '#c98a1a'
   }
 ];
