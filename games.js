@@ -33,8 +33,8 @@ const GAMES = [
   {
     title: 'Math Tycoon',
     blurb: 'Practice math to grow a floating island town.',
-    url: '',
-    ready: false,
+    url: 'games/mathtycoon/',
+    ready: true,
     color: '#c98a1a'
   }
 ];
