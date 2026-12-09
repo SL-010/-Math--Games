@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seismographed</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0b121b;color:#e8eef5;font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;background:#111b28;border-bottom:2px solid #223245}
+h1{margin:0;font-size:22px;letter-spacing:3px}
+h1 span{color:#ffb347}
+.hud{display:flex;gap:10px;align-items:center;font-size:14px;color:#9fb3c8}
+.hud b{color:#fff}
+button{font:inherit;cursor:pointer}
+.ibtn{background:#1b2a3c;color:#e8eef5;border:1px solid #34506e;border-radius:6px;padding:4px 10px}
+.ibtn:hover{background:#26394f}
+#main{display:flex;gap:14px;padding:14px;max-width:1320px;margin:0 auto;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+#mapWrap{position:relative;flex:1 1 640px;max-width:900px;border:3px solid #223245;border-radius:10px;overflow:hidden;background:#000;line-height:0}
+#map{width:100%;height:auto;display:block;touch-action:none}
+#coord{position:absolute;left:8px;bottom:6px;font:12px monospace;color:#dbe7f3;background:#0008;padding:2px 6px;border-radius:4px;line-height:1.3;pointer-events:none}
+#side{flex:0 0 330px;display:flex;flex-direction:column;gap:12px;min-width:290px}
+.panel{background:#131f2d;border:1px solid #26384d;border-radius:10px;padding:12px}
+.panel h2{margin:0 0 8px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#ffb347}
+.panel p{margin:4px 0;font-size:13px;line-height:1.45;color:#c4d2e0}
+.scale{display:inline-block;margin-top:6px;background:#2a1f0a;border:1px solid #ffb347;color:#ffd18a;border-radius:6px;padding:4px 10px;font-weight:700}
+.stRow{display:flex;align-items:center;gap:10px;padding:6px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.stRow:hover{background:#1a2b3f;border-color:#34506e}
+.dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#10161e;flex:none}
+.stInfo{flex:1;display:flex;flex-direction:column;font-size:13px}
+.stInfo small{color:#8fa5ba}
+.stCircle{font-size:12px;color:#cfe0f0}
+#chips{display:flex;gap:6px;margin-bottom:8px}
+.chip{flex:1;padding:6px 0;border-radius:6px;border:2px solid #34506e;background:#1b2a3c;color:#fff;font-weight:800}
+.chip.on{background:#34506e;box-shadow:0 0 0 2px #ffb34788}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:6px;align-items:center}
+#radius{flex:1;min-width:0;background:#0d1621;color:#fff;border:1px solid #34506e;border-radius:6px;padding:7px 8px;font:inherit}
+.btn{background:#ffb347;color:#2a1a00;border:none;border-radius:6px;padding:8px 14px;font-weight:800}
+.btn:hover{background:#ffc470}
+.btn:disabled{background:#3a4654;color:#7d8b99;cursor:not-allowed}
+.btn.sec{background:#1b2a3c;color:#e8eef5;border:1px solid #34506e}
+.btn.big{padding:12px 22px;font-size:16px}
+#toolMsg{min-height:18px;font-size:12px;color:#ff9d8a;margin-top:6px}
+#tray{display:flex;gap:10px;align-items:center}
+#houseTray{background:#0d1621;border:2px dashed #34506e;border-radius:10px;touch-action:none;cursor:grab;flex:none}
+#houseTray.locked{opacity:.35;cursor:not-allowed}
+#trayText{font-size:12px;color:#9fb3c8;line-height:1.4}
+#confirm{width:100%;margin-top:10px}
+.overlay{position:absolute;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:20;line-height:1.4}
+.overlay[hidden]{display:none}
+.card{background:#14202e;border:2px solid #ffb347;border-radius:14px;padding:22px 26px;max-width:520px;width:90%;text-align:center;box-shadow:0 12px 50px #000c}
+.card h2{margin:0 0 10px;font-size:24px}
+.card p{color:#c4d2e0;margin:8px 0}
+.card ol{text-align:left;color:#c4d2e0;font-size:14px;padding-left:22px;margin:10px 0 16px}
+.card ol li{margin:5px 0}
+.win h2{color:#7dff9b}
+#scope{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:95%;background:#16212f;border:2px solid #3a5270;border-radius:10px;padding:10px;box-shadow:0 10px 40px #000c;z-index:10;line-height:1.4}
+#scope[hidden]{display:none}
+#scopeHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#scopeHead b{font-size:15px;letter-spacing:1px}
+#scopeCv{width:100%;height:auto;display:block;border-radius:6px;cursor:crosshair;touch-action:none}
+#scopeInfo{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:#c4d2e0}
+#gapOut{font-weight:800;color:#fff}
+@media(max-width:700px){#side{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SEISMO<span>GRAPHED</span></h1>
+  <div class="hud"><span id="lvlName">Level 1</span><button class="ibtn" id="mute" title="Sound">🔊</button><button class="ibtn" id="help">? How to play</button></div>
+</header>
+
+<div id="main">
+  <div id="mapWrap">
+    <canvas id="map" width="900" height="630"></canvas>
+    <div id="coord">x: –  y: –</div>
+
+    <div id="scope" hidden>
+      <div id="scopeHead"><b id="scopeTitle">Station A</b><button class="ibtn" id="scopeClose">✕ Close</button></div>
+      <canvas id="scopeCv" width="780" height="300"></canvas>
+      <div id="scopeInfo">
+        <span>Click the trace to drop two markers (P-wave start, S-wave start). Drag to fine-tune.</span>
+        <span>Measured gap: <span id="gapOut">–</span></span>
+      </div>
+    </div>
+
+    <div id="result" class="overlay" hidden>
+      <div class="card" id="resCard"><h2 id="resTitle"></h2><p id="resText"></p><p><button class="btn big" id="resBtn"></button></p></div>
+    </div>
+
+    <div id="intro" class="overlay">
+      <div class="card">
+        <h2>SEISMOGRAPHED</h2>
+        <p>An earthquake is about to strike. Find its epicenter and drop your enemy's house right on top of it!</p>
+        <ol>
+          <li>Click each seismograph station on the map to read its trace.</li>
+          <li>Measure the gap (in cm) between the first small <b>P-wave</b> and the big rolling <b>S-wave</b>.</li>
+          <li>Multiply the gap by the scale to get the distance (km) to the epicenter.</li>
+          <li>Draw a circle of that radius around each station. The circles meet at the epicenter.</li>
+          <li>Drag the enemy house there and press <b>Confirm</b>.</li>
+        </ol>
+        <button class="btn big" id="startBtn">Start</button>
+      </div>
+    </div>
+  </div>
+
+  <aside id="side">
+    <section class="panel">
+      <h2>Briefing</h2>
+      <p>The <b>P-wave</b> is a small, quick wiggle that arrives first. The <b>S-wave</b> is a big, slow, rolling wiggle that arrives second. The farther the quake, the bigger the gap between them.</p>
+      <span class="scale" id="scaleTxt">1 cm gap = 8 km</span>
+    </section>
+    <section class="panel">
+      <h2>Stations</h2>
+      <div id="stList"></div>
+    </section>
+    <section class="panel">
+      <h2>Circle Tool</h2>
+      <div id="chips"></div>
+      <div class="row">
+        <input id="radius" type="number" min="1" max="150" step="0.1" placeholder="Radius (km)">
+        <button class="btn" id="drawBtn">Draw</button>
+        <button class="btn sec" id="clearBtn" title="Remove this station's circle">Clear</button>
+      </div>
+      <div id="toolMsg"></div>
+    </section>
+    <section class="panel">
+      <h2>Enemy House</h2>
+      <div id="tray">
+        <canvas id="houseTray" width="100" height="100"></canvas>
+        <div id="trayText"></div>
+      </div>
+      <button class="btn big" id="confirm" disabled>Confirm 💥</button>
+    </section>
+  </aside>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const fmt = n => String(Number(n.toFixed(1)));
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+
+/* ================= LEVEL DATA ================= */
+const LEVELS = [
+  {
+    name: 'First Tremor',
+    world: {w:100, h:70},          // km
+    kmPerCm: 8,                    // 1 cm between P and S = 8 km
+    tolerance: 3,                  // km from epicenter for total collapse
+    epicenter: {x:60, y:33},
+    terrainSeed: 7,
+    stations: [
+      {id:'A', x:18, y:16, p:1.6, seed:11, color:'#ff7a59'},
+      {id:'B', x:84, y:20, p:2.3, seed:23, color:'#4dabf7'},
+      {id:'C', x:46, y:58, p:1.9, seed:37, color:'#ffd43b'}
+    ]
+  },
+  {
+    name: 'Slow Rumble',
+    world: {w:100, h:70},
+    kmPerCm: 5,                    // 1 cm = 5 km
+    tolerance: 3,
+    epicenter: {x:35, y:40},
+    terrainSeed: 19,
+    stations: [
+      {id:'A', x:15, y:12, p:1.2, seed:41, color:'#ff7a59'},
+      {id:'B', x:68, y:22, p:1.5, seed:52, color:'#4dabf7'},
+      {id:'C', x:50, y:62, p:2.0, seed:63, color:'#ffd43b'}
+    ]
+  },
+  {
+    name: 'Big Shaker',
+    world: {w:100, h:70},
+    kmPerCm: 12,                   // 1 cm = 12 km
+    tolerance: 2.5,
+    epicenter: {x:72, y:48},
+    terrainSeed: 31,
+    stations: [
+      {id:'A', x:20, y:20, p:2.4, seed:74, color:'#ff7a59'},
+      {id:'B', x:88, y:12, p:1.7, seed:85, color:'#4dabf7'},
+      {id:'C', x:40, y:64, p:3.1, seed:96, color:'#ffd43b'}
+    ]
+  },
+  {
+    name: 'Fault Line',
+    world: {w:100, h:70},
+    kmPerCm: 7.5,                  // 1 cm = 7.5 km
+    tolerance: 2,
+    epicenter: {x:28, y:22},
+    terrainSeed: 43,
+    stations: [
+      {id:'A', x:8, y:50, p:1.0, seed:107, color:'#ff7a59'},
+      {id:'B', x:62, y:10, p:1.4, seed:118, color:'#4dabf7'},
+      {id:'C', x:78, y:60, p:1.2, seed:129, color:'#ffd43b'}
+    ]
+  }
+];
+
+/* ================= CANVAS SETUP ================= */
+const map = $('map'), g = map.getContext('2d');
+const scopeCv = $('scopeCv'), sg = scopeCv.getContext('2d');
+const trayCv = $('houseTray'), tg = trayCv.getContext('2d');
+const SW = 780, SH = 300, PXCM = 60, MID = 135, PLOT_H = 270;
+let PX = 9;               // pixels per km
+let levelIdx = 0, L, S, terrain;
+let scopeStation = null, scopeStart = 0, scopeDrag = null, hoverCm = null;
+let muted = false, audioCtx = null;
+const RUMBLE_MS = 3400;
+
+/* ================= TERRAIN ================= */
+function buildTerrain(){
+  const W = map.width, H = map.height;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const t = c.getContext('2d');
+  const r = mulberry32(L.terrainSeed);
+  t.fillStyle = '#3b5a3a'; t.fillRect(0,0,W,H);
+  for(let i=0;i<260;i++){
+    const x=r()*W,y=r()*H,rad=20+r()*60,s=r();
+    t.fillStyle=`rgba(${40+s*40|0},${80+s*50|0},${45+s*20|0},0.25)`;
+    t.beginPath();t.arc(x,y,rad,0,7);t.fill();
+  }
+  for(let i=0;i<230;i++){
+    const x=r()*W,y=r()*H,rad=4+r()*6;
+    t.fillStyle=`rgba(${25+r()*20|0},${70+r()*30|0},${35+r()*15|0},.85)`;
+    t.beginPath();t.arc(x,y,rad,0,7);t.fill();
+  }
+  // river
+  t.lineCap='round';
+  t.strokeStyle='#27648a';t.lineWidth=24;
+  const river=()=>{t.beginPath();t.moveTo(-20,H*0.62);t.bezierCurveTo(W*0.25,H*0.42,W*0.4,H*0.9,W*0.62,H*0.68);t.bezierCurveTo(W*0.8,H*0.5,W*0.88,H*0.85,W+20,H*0.78);t.stroke();};
+  river();
+  t.strokeStyle='#3b84b3';t.lineWidth=14;river();
+  // mountains
+  const mtn=(x,y,s)=>{
+    t.fillStyle='#6d7279';t.beginPath();t.moveTo(x-s,y+s*.8);t.lineTo(x,y-s*.6);t.lineTo(x+s,y+s*.8);t.closePath();t.fill();
+    t.fillStyle='#9aa1a9';t.beginPath();t.moveTo(x,y-s*.6);t.lineTo(x+s,y+s*.8);t.lineTo(x+s*.25,y+s*.8);t.closePath();t.fill();
+    t.fillStyle='#eef3f7';t.beginPath();t.moveTo(x,y-s*.6);t.lineTo(x-s*.28,y-s*.15);t.lineTo(x+s*.28,y-s*.15);t.closePath();t.fill();
+  };
+  [[360,70,34],[410,90,28],[455,64,38],[800,540,34],[745,575,28],[850,585,26],[60,560,30],[110,590,24]].forEach(m=>mtn(...m));
+  // roads
+  t.strokeStyle='rgba(214,190,140,.8)';t.lineWidth=4;t.setLineDash([14,8]);
+  t.beginPath();t.moveTo(0,250);t.quadraticCurveTo(300,330,520,260);t.quadraticCurveTo(700,200,W,300);t.stroke();
+  t.beginPath();t.moveTo(300,0);t.quadraticCurveTo(250,250,330,H);t.stroke();
+  t.setLineDash([]);
+  // darken a little so overlays pop
+  t.fillStyle='rgba(8,14,22,.28)';t.fillRect(0,0,W,H);
+  // grid
+  t.lineWidth=1;t.font='11px monospace';t.fillStyle='rgba(255,255,255,.7)';
+  for(let k=10;k<L.world.w;k+=10){t.strokeStyle='rgba(255,255,255,.16)';t.beginPath();t.moveTo(k*PX+.5,0);t.lineTo(k*PX+.5,H);t.stroke();t.fillText(k,k*PX+3,12);}
+  for(let k=10;k<L.world.h;k+=10){t.strokeStyle='rgba(255,255,255,.16)';t.beginPath();t.moveTo(0,k*PX+.5);t.lineTo(W,k*PX+.5);t.stroke();t.fillText(k,3,k*PX-3);}
+  return c;
+}
+
+/* ================= SEISMOGRAM TRACE ================= */
+function buildTrace(st){
+  const rnd = mulberry32(st.seed);
+  const n = SW+1, ys = new Float32Array(n);
+  const comps = []; for(let k=0;k<6;k++) comps.push({f:0.8+rnd()*5, ph:rnd()*6.28, a:2+rnd()*4});
+  const amp = 0.85 + (st.seed%5)*0.07;
+  const pAmp = 13*amp, sAmp = 76*amp;
+  const pt = st.p, stt = st.p + st.dist/L.kmPerCm;
+  for(let i=0;i<n;i++){
+    const t = i/PXCM; let y = 0;
+    y += Math.sin(t*37+st.seed)*0.9 + Math.sin(t*91+st.seed*2)*0.7 + (rnd()-0.5)*1.6;
+    if(t>=pt){ const u=t-pt; const env=(1-Math.exp(-u*30))*Math.exp(-u/1.1);
+      y += pAmp*env*(Math.sin(2*Math.PI*5.2*u)+0.4*Math.sin(2*Math.PI*8.1*u+1)); }
+    if(t>=stt){ const u=t-stt; const env=(1-Math.exp(-u*20))*Math.exp(-u/1.7);
+      y += sAmp*env*(Math.sin(2*Math.PI*1.9*u)+0.35*Math.sin(2*Math.PI*3.3*u+0.7));
+      let coda=0; for(const c of comps) coda += c.a*Math.sin(2*Math.PI*c.f*u+c.ph);
+      y += coda*Math.exp(-u/2.2)*(1-Math.exp(-u*8)); }
+    ys[i]=y;
+  }
+  return ys;
+}
+
+/* ================= LEVEL LOAD ================= */
+function loadLevel(i){
+  levelIdx=i; L=LEVELS[i];
+  PX = map.width / L.world.w;
+  S = {
+    phase:'play', active:null, shake:{x:0,y:0}, particles:[], dust:[],
+    house:{x:0,y:0,placed:false,ghost:null,drag:null,dmg:0,collapsed:false},
+    rumble:null, epiT:null, lastDist:0,
+    stations: L.stations.map(s=>{
+      const st = Object.assign({}, s, {
+        dist: Math.hypot(s.x-L.epicenter.x, s.y-L.epicenter.y),
+        read:false, markers:[], gap:null, circle:null, traceDone:false });
+      st.trace = buildTrace(st); return st;
+    })
+  };
+  terrain = buildTerrain();
+  closeScope();
+  $('result').hidden = true;
+  $('lvlName').textContent = 'Level '+(i+1)+' — '+L.name;
+  $('scaleTxt').textContent = '1 cm gap = '+L.kmPerCm+' km';
+  $('radius').value=''; $('toolMsg').textContent='';
+  updateUI();
+}
+const getSt = id => S.stations.find(s=>s.id===id);
+
+/* ================= UI ================= */
+function allCircles(){ return S.stations.every(s=>s.circle); }
+function updateUI(){
+  $('stList').innerHTML = S.stations.map(st=>`
+    <div class="stRow" data-id="${st.id}">
+      <span class="dot" style="background:${st.color}">${st.id}</span>
+      <div class="stInfo"><b>Station ${st.id}</b><small>${!st.read?'Click to read seismograph':(st.gap!=null?'Gap noted: '+st.gap.toFixed(2)+' cm':'Read — measure the gap')}</small></div>
+      <div class="stCircle">${st.circle?'⭕ '+fmt(st.circle.r)+' km':''}</div>
+    </div>`).join('');
+  const play = S.phase==='play';
+  $('chips').innerHTML = S.stations.map(st=>`<button class="chip ${S.active===st.id?'on':''}" data-id="${st.id}" ${(!st.read||!play)?'disabled':''} style="border-color:${st.color}">${st.id}</button>`).join('');
+  const act = S.active && getSt(S.active);
+  $('drawBtn').disabled = !(act && play);
+  $('clearBtn').disabled = !(act && act.circle && play);
+  $('radius').disabled = !play;
+  const unlocked = allCircles() && play;
+  trayCv.classList.toggle('locked', !unlocked);
+  $('trayText').textContent = !allCircles() ? 'Read every station and draw all 3 circles to unlock the house.'
+    : (S.house.placed ? 'Drag the house to reposition it, then confirm.' : 'Drag the house onto the map, where you think the epicenter is.');
+  $('confirm').disabled = !(unlocked && S.house.placed);
+  drawTray();
+}
+function drawTray(){
+  tg.clearRect(0,0,100,100);
+  drawHouse(tg,50,55,1.5,{showPin:false});
+}
+
+$('stList').addEventListener('click', e=>{
+  const row = e.target.closest('.stRow'); if(!row||S.phase!=='play') return;
+  openScope(getSt(row.dataset.id));
+});
+$('chips').addEventListener('click', e=>{
+  const b = e.target.closest('.chip'); if(!b||b.disabled) return;
+  S.active=b.dataset.id; updateUI();
+});
+function doDraw(){
+  const st = S.active && getSt(S.active);
+  if(!st||!st.read||S.phase!=='play') return;
+  const r = parseFloat($('radius').value);
+  if(!(r>0 && r<=150)){ $('toolMsg').textContent='Enter a radius between 1 and 150 km.'; return; }
+  $('toolMsg').textContent='';
+  st.circle = {r, start:performance.now()};
+  updateUI();
+}
+$('drawBtn').onclick = doDraw;
+$('radius').addEventListener('keydown', e=>{ if(e.key==='Enter') doDraw(); });
+$('clearBtn').onclick = ()=>{ const st=getSt(S.active); if(st){ st.circle=null; updateUI(); } };
+$('mute').onclick = ()=>{ muted=!muted; $('mute').textContent = muted?'🔇':'🔊'; };
+$('help').onclick = ()=>{ $('intro').hidden=false; };
+$('startBtn').onclick = ()=>{ $('intro').hidden=true; };
+
+/* ================= SCOPE (SEISMOGRAPH POPUP) ================= */
+function openScope(st){
+  if(S.phase!=='play') return;
+  scopeStation = st; st.read = true; S.active = st.id;
+  scopeStart = performance.now();
+  $('scopeTitle').textContent = 'Station '+st.id+' — Seismograph reading';
+  $('scope').hidden = false;
+  updateGapOut(); updateUI();
+}
+function closeScope(){ scopeStation=null; $('scope').hidden=true; hoverCm=null; scopeDrag=null; }
+$('scopeClose').onclick = closeScope;
+window.addEventListener('keydown', e=>{ if(e.key==='Escape') closeScope(); });
+function updateGapOut(){
+  const st=scopeStation; if(!st) return;
+  $('gapOut').textContent = st.gap!=null ? st.gap.toFixed(2)+' cm' : '–';
+}
+function scopeCm(e){
+  const r = scopeCv.getBoundingClientRect();
+  const x = (e.clientX-r.left)*SW/r.width;
+  return Math.round(clamp(x/PXCM,0,SW/PXCM)*100)/100;
+}
+function setGap(st){
+  st.gap = st.markers.length===2 ? Math.abs(st.markers[0]-st.markers[1]) : null;
+  updateGapOut(); updateUI();
+}
+scopeCv.addEventListener('pointerdown', e=>{
+  const st=scopeStation; if(!st) return;
+  const cm=scopeCm(e); let idx;
+  if(st.markers.length<2){ st.markers.push(cm); idx=st.markers.length-1; }
+  else { idx = Math.abs(st.markers[0]-cm) <= Math.abs(st.markers[1]-cm) ? 0 : 1; st.markers[idx]=cm; }
+  scopeDrag = idx; scopeCv.setPointerCapture(e.pointerId); setGap(st);
+});
+scopeCv.addEventListener('pointermove', e=>{
+  hoverCm = scopeCm(e);
+  if(scopeDrag!==null && scopeStation){ scopeStation.markers[scopeDrag]=hoverCm; setGap(scopeStation); }
+});
+scopeCv.addEventListener('pointerup', ()=>{ scopeDrag=null; });
+scopeCv.addEventListener('pointerleave', ()=>{ hoverCm=null; });
+
+function drawScope(now){
+  const st = scopeStation; if(!st) return;
+  sg.clearRect(0,0,SW,SH);
+  sg.fillStyle='#f3ead3'; sg.fillRect(0,0,SW,SH);
+  for(let i=0;i<=SW;i+=6){
+    sg.strokeStyle = i%60===0?'rgba(190,70,70,.55)':i%30===0?'rgba(190,70,70,.32)':'rgba(190,70,70,.14)';
+    sg.beginPath(); sg.moveTo(i+.5,0); sg.lineTo(i+.5,PLOT_H); sg.stroke();
+  }
+  for(let j=0;j<=PLOT_H;j+=6){
+    sg.strokeStyle = j%60===0?'rgba(190,70,70,.45)':j%30===0?'rgba(190,70,70,.28)':'rgba(190,70,70,.12)';
+    sg.beginPath(); sg.moveTo(0,j+.5); sg.lineTo(SW,j+.5); sg.stroke();
+  }
+  sg.strokeStyle='rgba(60,60,60,.4)'; sg.setLineDash([4,4]);
+  sg.beginPath(); sg.moveTo(0,MID); sg.lineTo(SW,MID); sg.stroke(); sg.setLineDash([]);
+  // axis strip
+  sg.fillStyle='#e0d2ac'; sg.fillRect(0,PLOT_H,SW,SH-PLOT_H);
+  sg.fillStyle='#3a2f1a'; sg.font='13px monospace'; sg.textAlign='center';
+  for(let k=0;k<=SW/PXCM;k++){
+    sg.fillText(k, Math.min(Math.max(k*PXCM,8),SW-8), PLOT_H+19);
+    sg.beginPath(); sg.moveTo(k*PXCM+.5,PLOT_H); sg.lineTo(k*PXCM+.5,PLOT_H+6); sg.strokeStyle='#3a2f1a'; sg.stroke();
+  }
+  sg.textAlign='right'; sg.fillText('cm',SW-22,PLOT_H+19);
+  sg.textAlign='left'; sg.fillStyle='rgba(0,0,0,.45)'; sg.font='bold 12px monospace';
+  sg.fillText('STATION '+st.id, 8, SH-4-12);
+  // trace
+  let prog = st.traceDone ? 1 : Math.min(1,(now-scopeStart)/1400);
+  if(prog>=1) st.traceDone=true;
+  const last = Math.floor(prog*SW);
+  sg.strokeStyle='#161628'; sg.lineWidth=1.6; sg.lineJoin='round';
+  sg.beginPath();
+  for(let i=0;i<=last;i++){ const y=MID-st.trace[i]; i?sg.lineTo(i,y):sg.moveTo(i,y); }
+  sg.stroke(); sg.lineWidth=1;
+  if(prog<1){ sg.fillStyle='#d11'; sg.beginPath(); sg.arc(last,MID-st.trace[last],3.5,0,7); sg.fill(); }
+  // hover
+  if(hoverCm!==null){
+    const x=hoverCm*PXCM;
+    sg.strokeStyle='rgba(40,40,40,.6)'; sg.setLineDash([5,4]);
+    sg.beginPath(); sg.moveTo(x,0); sg.lineTo(x,PLOT_H); sg.stroke(); sg.setLineDash([]);
+    const label=hoverCm.toFixed(2)+' cm'; const bx = clamp(x+6,0,SW-70);
+    sg.fillStyle='rgba(30,30,30,.85)'; sg.fillRect(bx,PLOT_H-24,66,18);
+    sg.fillStyle='#fff'; sg.font='12px monospace'; sg.textAlign='left'; sg.fillText(label,bx+4,PLOT_H-11);
+  }
+  // markers
+  st.markers.forEach((m,i)=>{
+    const x=m*PXCM;
+    sg.strokeStyle='#1769ff'; sg.lineWidth=2;
+    sg.beginPath(); sg.moveTo(x,38); sg.lineTo(x,PLOT_H); sg.stroke(); sg.lineWidth=1;
+    sg.fillStyle='#1769ff'; sg.beginPath(); sg.arc(x,38,9,0,7); sg.fill();
+    sg.fillStyle='#fff'; sg.font='bold 12px monospace'; sg.textAlign='center'; sg.fillText(i+1,x,42);
+  });
+  if(st.markers.length===2){
+    const a=Math.min(...st.markers)*PXCM, b=Math.max(...st.markers)*PXCM;
+    sg.strokeStyle='#1769ff'; sg.lineWidth=2;
+    sg.beginPath(); sg.moveTo(a,22); sg.lineTo(b,22); sg.stroke(); sg.lineWidth=1;
+    const t='Gap = '+st.gap.toFixed(2)+' cm', cx=(a+b)/2, w=96;
+    sg.fillStyle='#fff'; sg.fillRect(cx-w/2,4,w,16); sg.strokeStyle='#1769ff'; sg.strokeRect(cx-w/2+.5,4.5,w,16);
+    sg.fillStyle='#1769ff'; sg.font='bold 12px monospace'; sg.textAlign='center'; sg.fillText(t,cx,16);
+  }
+  sg.textAlign='left';
+}
+
+/* ================= HOUSE DRAWING ================= */
+function drawRubble(c){
+  const r=mulberry32(99);
+  c.fillStyle='rgba(0,0,0,.28)'; c.beginPath(); c.ellipse(0,10,34,9,0,0,7); c.fill();
+  const cols=['#a89070','#7b6650','#b5402e','#5a4a3a','#d1bc91'];
+  for(let i=0;i<28;i++){
+    const a=r()*6.28, rad=Math.sqrt(r())*27;
+    const px=Math.cos(a)*rad, py=Math.sin(a)*rad*0.38+3, w=5+r()*11, h=3+r()*6;
+    c.save(); c.translate(px,py); c.rotate((r()-.5)*1.7);
+    c.fillStyle=cols[i%5]; c.fillRect(-w/2,-h/2,w,h);
+    c.strokeStyle='rgba(0,0,0,.45)'; c.lineWidth=.8; c.strokeRect(-w/2,-h/2,w,h); c.restore();
+  }
+}
+function drawHouse(c,x,y,s,o){
+  o=o||{}; c.save(); c.globalAlpha=o.alpha==null?1:o.alpha; c.translate(x,y);
+  if(o.jit) c.translate((Math.random()-.5)*o.jit,(Math.random()-.5)*o.jit);
+  c.scale(s,s);
+  if(o.collapsed){ drawRubble(c); c.restore(); return; }
+  const d=o.dmg||0;
+  c.fillStyle='rgba(0,0,0,.28)'; c.beginPath(); c.ellipse(2,13,27,6,0,0,7); c.fill();
+  // walls
+  c.fillStyle=`rgb(${230-d*70|0},${211-d*80|0},${168-d*80|0})`; c.strokeStyle='#5a4a32'; c.lineWidth=1.5;
+  c.fillRect(-18,-11,36,22); c.strokeRect(-18,-11,36,22);
+  // door + windows
+  c.fillStyle='#6b3f1d'; c.fillRect(-4,0,8,11);
+  c.fillStyle='#9fd3f2'; c.fillRect(-14,-6,7,7); c.fillRect(7,-6,7,7);
+  c.strokeStyle='#4a5a66'; c.lineWidth=1; c.strokeRect(-14,-6,7,7); c.strokeRect(7,-6,7,7);
+  if(d>0.45){ c.strokeStyle='#222'; c.beginPath(); c.moveTo(-14,-6); c.lineTo(-7,1); c.moveTo(-7,-6); c.lineTo(-14,1); c.moveTo(7,-6); c.lineTo(14,1); c.stroke(); }
+  // chimney
+  if(d<0.4){ c.fillStyle='#7a4b3a'; c.fillRect(8,-27,6,12); }
+  // roof
+  c.save(); c.translate(24,-11); c.rotate(d*0.22); c.translate(-24,11);
+  c.fillStyle='#b5402e'; c.strokeStyle='#6d2418'; c.lineWidth=1.5;
+  c.beginPath(); c.moveTo(-24,-11); c.lineTo(0,-31); c.lineTo(24,-11); c.closePath(); c.fill(); c.stroke();
+  if(d>0.55){ c.fillStyle='#2a1810'; c.beginPath(); c.moveTo(-6,-14); c.lineTo(2,-24); c.lineTo(8,-14); c.closePath(); c.fill(); }
+  c.restore();
+  // cracks
+  const r=mulberry32(5); c.strokeStyle='#2b2b2b'; c.lineWidth=1.3;
+  for(let k=0;k<Math.floor(d*9);k++){
+    let cx=-16+r()*32, cy=-10+r()*20; c.beginPath(); c.moveTo(cx,cy);
+    for(let j=0;j<3;j++){ cx+=(r()-.5)*9; cy+=r()*5; c.lineTo(cx,cy); } c.stroke();
+  }
+  if(o.showPin){
+    c.strokeStyle='#fff'; c.lineWidth=1.5; c.beginPath(); c.moveTo(-5,0); c.lineTo(5,0); c.moveTo(0,-5); c.lineTo(0,5); c.stroke();
+  }
+  c.restore();
+}
+
+/* ================= MAP DRAWING ================= */
+function drawStation(st,now){
+  const x=st.x*PX, y=st.y*PX;
+  if(!st.read && S.phase==='play'){
+    const p=(now/900)%1; g.strokeStyle=st.color; g.globalAlpha=.55*(1-p); g.lineWidth=3;
+    g.beginPath(); g.arc(x,y,17+p*16,0,7); g.stroke(); g.globalAlpha=1;
+  }
+  g.fillStyle='#10161e'; g.strokeStyle=st.color; g.lineWidth=3;
+  g.beginPath(); g.arc(x,y,17,0,7); g.fill(); g.stroke();
+  g.strokeStyle='#fff'; g.lineWidth=2; g.lineJoin='round';
+  g.beginPath(); g.moveTo(x-11,y); g.lineTo(x-6,y); g.lineTo(x-4,y-8); g.lineTo(x,y+8); g.lineTo(x+3,y-5); g.lineTo(x+5,y); g.lineTo(x+11,y); g.stroke();
+  g.fillStyle=st.color; g.beginPath(); g.roundRect(x-12,y+22,24,18,5); g.fill();
+  g.fillStyle='#10161e'; g.font='bold 13px sans-serif'; g.textAlign='center'; g.fillText(st.id+(st.read?'✓':''),x,y+35);
+  g.textAlign='left';
+}
+function drawRing(st,r,alpha,dashed,fill){
+  const x=st.x*PX,y=st.y*PX;
+  g.save(); g.beginPath(); g.arc(x,y,r*PX,0,7);
+  if(fill){ g.fillStyle=st.color; g.globalAlpha=.13; g.fill(); }
+  g.globalAlpha=alpha; g.strokeStyle=st.color; g.lineWidth=2.5; if(dashed) g.setLineDash([8,6]); g.stroke(); g.restore();
+}
+function drawMap(now){
+  const W=map.width,H=map.height;
+  g.clearRect(0,0,W,H);
+  g.fillStyle='#0a1018'; g.fillRect(0,0,W,H);
+  g.save(); g.translate(S.shake.x,S.shake.y);
+  g.drawImage(terrain,0,0);
+  // preview ring
+  const act = S.active && getSt(S.active), pr = parseFloat($('radius').value);
+  if(act && act.read && S.phase==='play' && pr>0 && pr<=150) drawRing(act,pr,.55,true,false);
+  // circles
+  S.stations.forEach(st=>{
+    if(!st.circle) return;
+    const t=clamp((now-st.circle.start)/450,0,1), e=1-Math.pow(1-t,3);
+    drawRing(st,st.circle.r*e,.95,false,true);
+    if(t>=1){
+      const x=st.x*PX, y=st.y*PX-st.circle.r*PX;
+      g.font='bold 12px sans-serif'; g.textAlign='center';
+      const txt=fmt(st.circle.r)+' km', w=g.measureText(txt).width+10;
+      if(y>12 && y<H-6){ g.fillStyle='#0b121bdd'; g.fillRect(x-w/2,y-9,w,17); g.fillStyle=st.color; g.fillText(txt,x,y+4); }
+      g.textAlign='left';
+    }
+  });
+  // epicenter reveal
+  if(S.epiT!==null){
+    const ex=L.epicenter.x*PX, ey=L.epicenter.y*PX, tt=(now-S.epiT)/1000;
+    for(let k=0;k<3;k++){ const p=((tt*0.6+k/3)%1); g.strokeStyle='#ff4d4d'; g.globalAlpha=.7*(1-p); g.lineWidth=3; g.beginPath(); g.arc(ex,ey,10+p*70,0,7); g.stroke(); }
+    g.globalAlpha=1; g.strokeStyle='#ff2b2b'; g.lineWidth=4;
+    g.beginPath(); g.moveTo(ex-10,ey-10); g.lineTo(ex+10,ey+10); g.moveTo(ex+10,ey-10); g.lineTo(ex-10,ey+10); g.stroke();
+  }
+  S.stations.forEach(st=>drawStation(st,now));
+  // house
+  const h=S.house;
+  if(h.drag==='tray' && h.ghost) drawHouse(g,h.ghost.x*PX,h.ghost.y*PX,1.1,{alpha:.75,showPin:true});
+  if(h.placed){
+    const rum = S.phase==='rumble';
+    drawHouse(g,h.x*PX,h.y*PX,1.1,{dmg:h.dmg,collapsed:h.collapsed,jit:rum&&!h.collapsed?3+h.dmg*5:0,showPin:S.phase==='play'});
+  }
+  // particles
+  S.dust.forEach(d=>{
+    const gr=g.createRadialGradient(d.x,d.y,0,d.x,d.y,d.r);
+    gr.addColorStop(0,`rgba(200,185,160,${d.a})`); gr.addColorStop(1,'rgba(200,185,160,0)');
+    g.fillStyle=gr; g.beginPath(); g.arc(d.x,d.y,d.r,0,7); g.fill();
+  });
+  S.particles.forEach(p=>{
+    g.save(); g.translate(p.x,p.y); g.rotate(p.rot); g.fillStyle=p.color; g.fillRect(-p.w/2,-p.h/2,p.w,p.h); g.restore();
+  });
+  g.restore();
+  // HUD: scale bar + compass
+  const bx=W-20-10*PX, by=H-22;
+  g.fillStyle='#0008'; g.fillRect(bx-8,by-16,10*PX+16,30);
+  g.strokeStyle='#fff'; g.lineWidth=2; g.beginPath(); g.moveTo(bx,by); g.lineTo(bx+10*PX,by); g.moveTo(bx,by-5); g.lineTo(bx,by+5); g.moveTo(bx+10*PX,by-5); g.lineTo(bx+10*PX,by+5); g.stroke();
+  g.fillStyle='#fff'; g.font='12px monospace'; g.textAlign='center'; g.fillText('10 km',bx+5*PX,by-6); g.textAlign='left';
+  g.fillStyle='#0008'; g.beginPath(); g.arc(W-34,34,22,0,7); g.fill();
+  g.fillStyle='#fff'; g.beginPath(); g.moveTo(W-34,16); g.lineTo(W-28,38); g.lineTo(W-40,38); g.closePath(); g.fill();
+  g.font='bold 11px sans-serif'; g.textAlign='center'; g.fillText('N',W-34,50); g.textAlign='left';
+}
+
+/* ================= HOUSE DRAG & DROP ================= */
+function mapPoint(e){
+  const r=map.getBoundingClientRect();
+  const x=(e.clientX-r.left)*map.width/r.width, y=(e.clientY-r.top)*map.height/r.height;
+  return {x,y,inside:x>=0&&y>=0&&x<=map.width&&y<=map.height};
+}
+const kmClamp = (p)=>({x:clamp(p.x/PX,2,L.world.w-2), y:clamp(p.y/PX,3,L.world.h-2)});
+trayCv.addEventListener('pointerdown', e=>{
+  if(S.phase!=='play'||!allCircles()) return;
+  e.preventDefault(); S.house.drag='tray'; S.house.ghost=null;
+});
+map.addEventListener('pointerdown', e=>{
+  if(S.phase!=='play'||!$('intro').hidden) return;
+  const p=mapPoint(e), h=S.house;
+  if(h.placed && Math.hypot(p.x-h.x*PX,p.y-h.y*PX)<30){
+    h.drag='map'; h.off={x:h.x*PX-p.x,y:h.y*PX-p.y}; return;
+  }
+  for(const st of S.stations){
+    if(Math.hypot(p.x-st.x*PX,p.y-st.y*PX)<26){ openScope(st); return; }
+  }
+});
+window.addEventListener('pointermove', e=>{
+  const h=S.house, p=mapPoint(e);
+  if(h && h.drag==='tray'){ h.ghost = p.inside ? kmClamp(p) : null; }
+  else if(h && h.drag==='map' && p.inside){ const k=kmClamp({x:p.x+h.off.x,y:p.y+h.off.y}); h.x=k.x; h.y=k.y; }
+  if(e.target===map && S.phase){
+    $('coord').textContent = 'x: '+(p.x/PX).toFixed(1)+' km   y: '+(p.y/PX).toFixed(1)+' km';
+    if(!h.drag && S.phase==='play'){
+      let cur='default';
+      if(h.placed && Math.hypot(p.x-h.x*PX,p.y-h.y*PX)<30) cur='grab';
+      else if(S.stations.some(st=>Math.hypot(p.x-st.x*PX,p.y-st.y*PX)<26)) cur='pointer';
+      map.style.cursor=cur;
+    }
+  }
+});
+window.addEventListener('pointerup', ()=>{
+  const h=S.house; if(!h||!h.drag) return;
+  if(h.drag==='tray' && h.ghost){ h.x=h.ghost.x; h.y=h.ghost.y; h.placed=true; }
+  h.drag=null; h.ghost=null; updateUI();
+});
+
+/* ================= RUMBLE / CONFIRM ================= */
+function playRumble(dur){
+  if(muted) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    const a=audioCtx, t0=a.currentTime, len=Math.floor(a.sampleRate*dur);
+    const buf=a.createBuffer(1,len,a.sampleRate), d=buf.getChannelData(0); let last=0;
+    for(let i=0;i<len;i++){ last=(last+0.02*(Math.random()*2-1))/1.02; d[i]=last*3.5; }
+    const src=a.createBufferSource(); src.buffer=buf;
+    const lp=a.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=200;
+    const gn=a.createGain(); gn.gain.setValueAtTime(0,t0); gn.gain.linearRampToValueAtTime(1.6,t0+.5); gn.gain.setValueAtTime(1.6,t0+dur-1); gn.gain.linearRampToValueAtTime(0,t0+dur);
+    src.connect(lp); lp.connect(gn); gn.connect(a.destination); src.start(t0);
+    const o=a.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(52,t0); o.frequency.linearRampToValueAtTime(28,t0+dur);
+    const og=a.createGain(); og.gain.setValueAtTime(0,t0); og.gain.linearRampToValueAtTime(.35,t0+.5); og.gain.linearRampToValueAtTime(0,t0+dur);
+    o.connect(og); og.connect(a.destination); o.start(t0); o.stop(t0+dur);
+  }catch(e){}
+}
+function playCrash(){
+  if(muted||!audioCtx) return;
+  try{
+    const a=audioCtx, t0=a.currentTime, len=Math.floor(a.sampleRate*.9);
+    const buf=a.createBuffer(1,len,a.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5);
+    const s=a.createBufferSource(); s.buffer=buf;
+    const f=a.createBiquadFilter(); f.type='lowpass'; f.frequency.value=900;
+    const gn=a.createGain(); gn.gain.value=.7; s.connect(f); f.connect(gn); gn.connect(a.destination); s.start(t0);
+  }catch(e){}
+}
+function spawnDebris(n,power){
+  const hx=S.house.x*PX, hy=S.house.y*PX, cols=['#a89070','#7b6650','#b5402e','#5a4a3a','#d1bc91'];
+  for(let i=0;i<n;i++) S.particles.push({
+    x:hx+(Math.random()-.5)*34, y:hy+(Math.random()-.5)*20,
+    vx:(Math.random()-.5)*220*power, vy:-(40+Math.random()*260)*power, rot:Math.random()*6, vr:(Math.random()-.5)*12,
+    w:3+Math.random()*7, h:2+Math.random()*5, color:cols[i%5], floor:hy+10+Math.random()*10
+  });
+}
+function spawnDust(n){
+  const hx=S.house.x*PX, hy=S.house.y*PX;
+  for(let i=0;i<n;i++) S.dust.push({x:hx+(Math.random()-.5)*50,y:hy+(Math.random()-.5)*14,r:12+Math.random()*12,vr:25+Math.random()*25,vx:(Math.random()-.5)*50,vy:-15-Math.random()*25,a:.65});
+}
+$('confirm').onclick = ()=>{
+  if(S.phase!=='play'||!S.house.placed) return;
+  const h=S.house, d=Math.hypot(h.x-L.epicenter.x,h.y-L.epicenter.y);
+  const win = d<=L.tolerance;
+  const dmg = win ? 1 : Math.min(0.9, 0.9*Math.exp(-(d-L.tolerance)/8));
+  S.lastDist=d; S.phase='rumble'; closeScope();
+  S.rumble={start:performance.now(), win, dmg, d};
+  updateUI(); playRumble(RUMBLE_MS/1000);
+};
+function updateSim(now,dt){
+  const R=S.rumble;
+  if(S.phase==='rumble' && R){
+    const p=clamp((now-R.start)/RUMBLE_MS,0,1);
+    const env = p<.15 ? p/.15 : p<.85 ? 1 : (1-p)/.15;
+    const amp = 7*env;
+    S.shake.x=(Math.random()-.5)*2*amp; S.shake.y=(Math.random()-.5)*2*amp;
+    const e=clamp(p/.8,0,1), sm=e*e*(3-2*e);
+    S.house.dmg = R.win ? Math.min(.95,sm) : R.dmg*sm;
+    if(p>.25 && Math.random()<dt*(2+R.dmg*10)) spawnDebris(1+(Math.random()*2|0),.6);
+    if(R.win && p>.72 && !S.house.collapsed){
+      S.house.collapsed=true; spawnDebris(46,1.2); spawnDust(16); playCrash(); S.epiT=now;
+    }
+    if(p>=1){
+      S.shake.x=S.shake.y=0; S.phase='result';
+      if(!R.win) spawnDust(5);
+      showResult(R);
+    }
+  }
+  S.particles.forEach(q=>{ q.vy+=700*dt; q.x+=q.vx*dt; q.y+=q.vy*dt; q.rot+=q.vr*dt;
+    if(q.y>q.floor){ q.y=q.floor; q.vy*=-.3; q.vx*=.6; q.vr*=.5; } });
+  S.dust.forEach(q=>{ q.x+=q.vx*dt; q.y+=q.vy*dt; q.r+=q.vr*dt; q.a-=dt*.32; });
+  S.dust=S.dust.filter(q=>q.a>0);
+}
+
+/* ================= RESULT ================= */
+let resMode='miss';
+function showResult(R){
+  const card=$('resCard');
+  if(R.win){
+    resMode='win'; card.classList.add('win');
+    $('resTitle').textContent='You destroyed your enemies house! You win!';
+    $('resText').textContent='Your house landed '+R.d.toFixed(1)+' km from the epicenter.';
+    $('resBtn').textContent='Next Level ▶';
+  } else {
+    resMode='miss'; card.classList.remove('win');
+    const pct=Math.round(R.dmg*100);
+    const word = R.dmg>=.7?'So close!':R.dmg>=.4?'Getting warmer.':R.dmg>=.15?'Pretty far off.':'Barely felt it.';
+    $('resTitle').textContent='The house is still standing!';
+    $('resText').textContent=word+' It only took '+pct+'% damage. Check where your three circles meet and try again.';
+    $('resBtn').textContent='Try Again';
+  }
+  $('result').hidden=false;
+}
+$('resBtn').onclick = ()=>{
+  if(resMode==='win'){
+    if(LEVELS[levelIdx+1]){ loadLevel(levelIdx+1); }
+    else {
+      resMode='end';
+      $('resTitle').textContent='More levels coming soon!';
+      $('resText').textContent="You've cleared every level so far.";
+      $('resBtn').textContent='Replay Level 1';
+    }
+  } else if(resMode==='end'){ loadLevel(0); }
+  else {
+    S.phase='play'; S.house.placed=false; S.house.dmg=0; S.house.collapsed=false;
+    S.particles=[]; S.dust=[]; S.rumble=null; S.epiT=null;
+    $('result').hidden=true; updateUI();
+  }
+};
+
+/* ================= MAIN LOOP ================= */
+let lastT=performance.now();
+function frame(now){
+  const dt=Math.min(.05,(now-lastT)/1000); lastT=now;
+  updateSim(now,dt); drawMap(now); drawScope(now);
+  requestAnimationFrame(frame);
+}
+loadLevel(0);
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
