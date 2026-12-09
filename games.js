@@ -24,6 +24,13 @@ const GAMES = [
     color: '#5b4bb5'
   },
   {
+    title: 'Seismographed',
+    blurb: 'Destroy your mortal enemies house by triangulating the epicenter of an earthquake!',
+    url: 'games/seismographed/',
+    ready: true,
+    color: '#5b4bb5'
+  },  
+  {
     title: 'Math Tycoon',
     blurb: 'Practice math to grow a floating island town.',
     url: '',
