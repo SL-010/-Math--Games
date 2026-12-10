@@ -48,6 +48,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--bd)}
 .neg{color:#d23b3b}.pos{color:#1d9a55}
 .tw{overflow-x:auto}
+.simb{margin-left:auto}
+#sim{margin-top:8px;font-size:16px}#sim b{font-size:18px}
 </style></head><body>
 <h1>Roulette Odds Lab</h1>
 <div class="panel top">
@@ -72,8 +74,10 @@ th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--bd)}
     <button class="big" id="spin">Spin</button>
     <button id="evb">Calculate expected value</button>
     <button id="undo">Undo</button><button id="clear">Clear</button><button id="rebet">Rebet</button>
+    <button id="simb" class="simb">Simulate 1000 Spins</button>
    </div>
    <div id="msg"></div>
+   <div id="sim" hidden></div>
   </div>
   <div class="panel" id="evp" hidden></div>
  </div>
@@ -133,10 +137,20 @@ function build(){
  $('#zl').textContent='Bets touching '+(us?'0 and 00':'0')+':';
  zl.forEach(a=>mk('i'+a.join('_'),(nm[a.length])+' '+a.join('/'),a,zs,'','btn',a.join('/')));
 }
+function simulate(){
+ const bs=Object.values(bets);if(!bs.length){msg('Place at least one bet first.');return}
+ const p=P(),n=N(),tw=onT();let net=0,wins=0;
+ for(let i=0;i<1000;i++){const r=p[Math.floor(Math.random()*n)];let t=0;
+  bs.forEach(b=>{t+=b.nums.includes(r)?b.amt*pay(b.nums.length):-b.amt});net+=t;if(t>0)wins++}
+ let ev=0;bs.forEach(b=>{const k=b.nums.length,pw=k/n;ev+=b.amt*(pw*pay(k)-(1-pw))});
+ const f=v=>(v<0?'−$':'+$')+Math.abs(Math.round(v)).toLocaleString(),c=v=>v<0?'neg':'pos';
+ const el=$('#sim');el.hidden=false;
+ el.innerHTML=`After 1,000 spins with the current bet ($${tw} per spin) you net <b class="${c(net)}">${f(net)}</b>.
+ <div class="muted" style="font-size:13px">You finished ahead on ${wins} of 1,000 spins. The expected result over 1,000 spins is <span class="${c(ev)}">${f(ev*1000)}</span>, so run it again to see how much luck swings the outcome.</div>`}
 function render(){
  for(const k in spots){const el=spots[k].el;el.classList.remove('win','lose');let ch=el.querySelector('.chip'),b=bets[k];
   if(b){if(!ch){ch=document.createElement('b');ch.className='chip';el.appendChild(ch)}ch.textContent='$'+b.amt}else if(ch)ch.remove()}
- $('#bank').textContent=money(bank-onT());$('#on').textContent=money(onT());$('#evp').hidden=true}
+ $('#bank').textContent=money(bank-onT());$('#on').textContent=money(onT());$('#evp').hidden=true;$('#sim').hidden=true}
 function evCalc(){
  const bs=Object.values(bets);if(!bs.length){msg('Place at least one bet first.');return}
  const n=N(),p=P();let rows='',tw=0,te=0;
@@ -179,7 +193,7 @@ function finish(r){
  setTimeout(()=>{bank=Math.max(0,bank+net);bets={};stack=[];busy=false;$('#spin').disabled=false;render();if(bank<=0)msg('You’re out of chips. Press Reset to start over.')},2400)}
 function setMode(m){if(busy)return;mode=m;bets={};stack=[];$('#mus').classList.toggle('on',m==='us');$('#meu').classList.toggle('on',m==='eu');build();render();draw(wa,-Math.PI/2,150);hist=[];$('#hist').innerHTML='';$('#res').textContent='Place your bets'}
 $('#mus').onclick=()=>setMode('us');$('#meu').onclick=()=>setMode('eu');
-$('#spin').onclick=spinIt;$('#evb').onclick=evCalc;
+$('#spin').onclick=spinIt;$('#evb').onclick=evCalc;$('#simb').onclick=simulate;
 $('#undo').onclick=()=>{if(busy)return;const a=stack.pop();if(a&&bets[a[0]]){bets[a[0]].amt-=Math.min(a[1],bets[a[0]].amt);if(bets[a[0]].amt<=0)delete bets[a[0]]}render()};
 $('#clear').onclick=()=>{if(busy)return;bets={};stack=[];render()};
 $('#rebet').onclick=()=>{if(busy||!last)return;const keep=last;bets={};stack=[];let tot=0;
