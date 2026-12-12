@@ -48,7 +48,7 @@ const GAMES = [
     title: 'Rouge Roulette',
     blurb: 'Roulette roguelike. Spin to win!',
     url: 'games/rouge-roulette/',
-    ready: false,
+    ready: true,
     color: '#c98a1a'
   }
 ];
